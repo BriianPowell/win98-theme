@@ -1,0 +1,41 @@
+# win98-theme
+
+A CSS-only package that styles bare HTML elements as Windows 98 (bevelled buttons, sunken fields,
+title-bar dialogs, list-view tables). No classes needed. Consumers: powell-place, the Keycloak login
+theme and the Homepage dashboard in k3s-collective. It ships no font and no images; each app brings
+its own `@font-face` for `'Windows 95'` and its own wallpaper.
+
+## Verify before you finish
+
+Run these and fix failures before reporting a task done. Report which ones you ran.
+
+- `npm run check`: builds `dist/` and the Storybook site. This is what CI runs.
+- `pre-commit run --all-files`: whitespace, merge markers, private keys, secrets, local-only files.
+- Look at the change. A passing build says nothing about how it renders: run `npm run storybook`
+  (port 6006) or serve `storybook-static/` and screenshot the stories you touched, in both the Light
+  and Dark toolbar themes.
+- Node is not on the default PATH here; run `nix shell nixpkgs#nodejs_22 -c npm ...` or use direnv.
+
+## Layout
+
+- `src/tokens.css`: colours, font stack, sizes. Names match powell-place's `src/theme/desktop.css`.
+- `src/elements.css`: the element styles, all inside `@layer win98`.
+- `src/scrollbar.css`: opt-in `.win95Scrollbar` class.
+- `scripts/build.mjs`: concatenates `src/` into `dist/` (`win98.css` is all three). No dependencies.
+- `stories/`: one Storybook story file per element group; each story is plain HTML.
+- `.storybook/`: config; `assets/` holds the demo font, which is deliberately not in the package.
+
+## Conventions
+
+- Style elements, not classes. A new look goes on the element (`button`, `dialog > header`), with a
+  story showing every state it has (hover is by hand; disabled, readonly, invalid, checked are
+  shown statically).
+- Everything stays in `@layer win98` so an app's own unlayered CSS always wins. Do not add
+  `!important`.
+- Colours come from the tokens in `tokens.css`. No raw colours in `elements.css` except inside the
+  inline SVG data URIs (named colours there: `black`, `white`, `gray`, `silver`).
+- The font has one weight. Bold is drawn with `--bold-shadow`, not `font-weight`.
+- Do not add the font, wallpapers or any other asset to the package or to `files` in
+  `package.json`. The demo font under `.storybook/assets/` is for the Storybook site only.
+- Framework glue (PatternFly, Homepage) belongs in the consuming repo, not here.
+- Do not commit or push unless asked.

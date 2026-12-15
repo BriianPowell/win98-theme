@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "reviewers": ["BriianPowell"],
+  "extends": ["config:best-practices"],
+  "enabledManagers": ["github-actions", "pre-commit", "npm", "nvm"],
+  "labels": ["dependencies"],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Every update is a pull request that auto-merges once the check workflow passes. Storybook is the only runtime-ish dependency and nothing here ships to users, so minor and patch updates do not need a review; majors do.",
+      "matchPackageNames": ["*"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    {
+      "description": "A major version gets its own labelled pull request and waits for a review.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "major"]
+    }
+  ]
+}

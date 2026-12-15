@@ -1,0 +1,7 @@
+node_modules
+# Built by `npm run build` (the `prepare` script builds it on install from a git tag).
+dist
+storybook-static
+# Local-only dev shell (direnv); see AGENTS.md.
+.envrc
+.direnv

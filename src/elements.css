@@ -1,0 +1,610 @@
+/*
+ * Windows 98 styles for bare HTML elements: no classes needed. Load tokens.css first.
+ *
+ * Everything is inside @layer win98, so any CSS the app writes outside a layer (a framework's
+ * stylesheet, or your own) wins over it without a specificity fight. That also means a framework
+ * with its own button styles needs a small adapter that maps its classes onto these looks.
+ *
+ * The look, in the three recipes used throughout:
+ *   raised   border-color: highlight dark dark highlight + an inner light/shadow edge
+ *   sunken   border-color: shadow highlight highlight shadow + an inner dark edge
+ *   etched   a 1px shadow line with a 1px highlight line beside it
+ */
+@layer win98 {
+  /* ---- Page and text ------------------------------------------------------------------- */
+
+  html {
+    font-family: var(--font-win95);
+    font-size: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--chrome-face);
+    color: var(--content-text);
+    font-size: var(--font-size);
+    line-height: 1.4;
+  }
+
+  ::selection {
+    background: var(--content-selection);
+    color: var(--content-selection-text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0 0 0.5em;
+    font-weight: var(--font-weight-bold);
+    font-synthesis: none;
+    text-shadow: var(--bold-shadow);
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+  }
+
+  h4 {
+    font-size: 1rem;
+  }
+
+  h5,
+  h6 {
+    font-size: var(--font-size);
+  }
+
+  p,
+  ul,
+  ol,
+  dl,
+  pre,
+  blockquote,
+  figure,
+  table,
+  fieldset,
+  details {
+    margin: 0 0 var(--space-md);
+  }
+
+  strong,
+  b,
+  th,
+  dt,
+  summary {
+    font-weight: var(--font-weight-bold);
+    font-synthesis: none;
+    text-shadow: var(--bold-shadow);
+  }
+
+  small {
+    font-size: var(--font-size-small);
+  }
+
+  mark {
+    background: var(--content-selection);
+    color: var(--content-selection-text);
+  }
+
+  abbr[title] {
+    text-decoration: underline dotted;
+  }
+
+  a {
+    color: var(--content-link);
+  }
+
+  a:hover {
+    color: var(--content-link-hover);
+  }
+
+  /* Internet Explorer drew a dotted rectangle on a focused link. */
+  a:focus-visible {
+    outline: 1px dotted currentColor;
+    outline-offset: 1px;
+  }
+
+  hr {
+    height: 0;
+    margin: var(--space-md) 0;
+    border: 0;
+    border-top: 1px solid var(--chrome-shadow);
+    border-bottom: 1px solid var(--chrome-highlight);
+  }
+
+  ul,
+  ol {
+    padding-left: 1.5rem;
+  }
+
+  dd {
+    margin: 0 0 0.25rem 1.5rem;
+  }
+
+  blockquote {
+    padding-left: var(--space-md);
+    border-left: 2px solid var(--chrome-shadow);
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-small);
+  }
+
+  pre {
+    padding: var(--space-sm);
+    overflow: auto;
+    background: var(--content-field);
+    border: 2px solid;
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+    box-shadow: inset 1px 1px 0 var(--chrome-dark);
+  }
+
+  kbd {
+    padding: 0 0.375rem;
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+    box-shadow: inset -1px -1px 0 var(--chrome-shadow);
+  }
+
+  iframe {
+    background: var(--content-field);
+    border: 2px solid;
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+  }
+
+  /* ---- Buttons ------------------------------------------------------------------------- */
+
+  button,
+  input:is([type='button'], [type='submit'], [type='reset']),
+  ::file-selector-button {
+    box-sizing: border-box;
+    min-width: 4.5rem;
+    min-height: 1.75rem;
+    padding: 0.25rem 1rem;
+    appearance: none;
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+    box-shadow:
+      inset -1px -1px 0 var(--chrome-shadow),
+      inset 1px 1px 0 var(--chrome-inner);
+    color: var(--content-text);
+    cursor: default;
+    font: inherit;
+  }
+
+  button:hover:not(:disabled),
+  input:is([type='button'], [type='submit'], [type='reset']):hover:not(:disabled),
+  ::file-selector-button:hover {
+    background: var(--chrome-face-hover);
+  }
+
+  /* Pressed: the bevel inverts. */
+  button:active:not(:disabled),
+  input:is([type='button'], [type='submit'], [type='reset']):active:not(:disabled),
+  button[aria-pressed='true'],
+  ::file-selector-button:active {
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+    box-shadow:
+      inset 1px 1px 0 var(--chrome-dark),
+      inset -1px -1px 0 var(--chrome-inner);
+    padding: calc(0.25rem + 1px) calc(1rem - 1px) calc(0.25rem - 1px) calc(1rem + 1px);
+  }
+
+  button:focus-visible,
+  input:is([type='button'], [type='submit'], [type='reset']):focus-visible {
+    outline: 1px dotted var(--chrome-dark);
+    outline-offset: -5px;
+  }
+
+  /* The dialog's default button has an extra black outline around the bevel. */
+  button[type='submit']:not(:disabled),
+  button[autofocus]:not(:disabled) {
+    outline: 1px solid var(--chrome-dark);
+    outline-offset: 0;
+  }
+
+  button:disabled,
+  input:is([type='button'], [type='submit'], [type='reset']):disabled {
+    color: var(--content-muted);
+    cursor: not-allowed;
+    text-shadow: 1px 1px 0 var(--chrome-highlight);
+  }
+
+  /* ---- Text fields ---------------------------------------------------------------------- */
+
+  input:not([type]),
+  input:is(
+      [type='text'],
+      [type='search'],
+      [type='email'],
+      [type='url'],
+      [type='tel'],
+      [type='password'],
+      [type='number'],
+      [type='date'],
+      [type='datetime-local'],
+      [type='month'],
+      [type='time'],
+      [type='week']
+    ),
+  textarea,
+  select {
+    box-sizing: border-box;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.375rem;
+    background: var(--content-field);
+    border: 2px solid;
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+    box-shadow: inset 1px 1px 0 var(--chrome-dark);
+    border-radius: 0;
+    color: var(--content-text);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  /* The caret and the field's own edge are the only focus cue, as on Windows 98. */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+  }
+
+  ::placeholder {
+    color: var(--content-muted);
+    opacity: 1;
+  }
+
+  input:read-only:not([type='checkbox'], [type='radio'], [type='range'], [type='color']),
+  textarea:read-only,
+  input:disabled:not([type='checkbox'], [type='radio']),
+  textarea:disabled,
+  select:disabled {
+    background: var(--chrome-face);
+  }
+
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    color: var(--content-muted);
+    text-shadow: 1px 1px 0 var(--chrome-highlight);
+    cursor: not-allowed;
+  }
+
+  :is(input, textarea, select)[aria-invalid='true'],
+  :is(input, textarea, select):user-invalid {
+    outline: 1px solid var(--status-danger);
+    outline-offset: 1px;
+  }
+
+  /* A dropdown: the field with a raised arrow button drawn inside its right edge. */
+  select:not([multiple], [size]) {
+    padding-right: 1.5rem;
+    appearance: none;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'><rect width='16' height='16' fill='black'/><rect width='15' height='15' fill='white'/><rect x='1' y='1' width='14' height='14' fill='gray'/><rect x='1' y='1' width='13' height='13' fill='silver'/><path d='M4 6h8L8 10z' fill='black'/></svg>");
+    background-position: right 1px center;
+    background-repeat: no-repeat;
+    background-size: 16px 16px;
+  }
+
+  select:disabled:not([multiple], [size]) {
+    opacity: 0.7;
+  }
+
+  select[multiple],
+  select[size] {
+    padding: 0;
+  }
+
+  option {
+    padding: 0.125rem 0.375rem;
+  }
+
+  /* A selected row in a list box is navy with white text. Chrome only paints option backgrounds
+     in a list box through an inset shadow. */
+  select:is([multiple], [size]) option:checked {
+    background: var(--content-selection) linear-gradient(0deg, var(--content-selection), var(--content-selection));
+    color: var(--content-selection-text);
+  }
+
+  /* ---- Checkboxes and radios -------------------------------------------------------------- */
+
+  input:is([type='checkbox'], [type='radio']) {
+    flex: none;
+    box-sizing: border-box;
+    width: 13px;
+    height: 13px;
+    margin: 0 0.375rem 0 0;
+    vertical-align: -2px;
+    appearance: none;
+    background: var(--content-field);
+    border: 2px solid;
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+    box-shadow: inset 1px 1px 0 var(--chrome-dark);
+    cursor: default;
+  }
+
+  input[type='radio'] {
+    border-radius: 50%;
+  }
+
+  input:is([type='checkbox'], [type='radio']):disabled {
+    background-color: var(--chrome-face);
+  }
+
+  /* A 7x7 pixel tick, drawn as crisp SVG squares: a rotated border looked blurred at fractional
+     zoom. */
+  input[type='checkbox']:checked {
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges'><path d='M6 0h1v1H6zM5 1h2v1H5zM0 2h1v1H0zM4 2h3v1H4zM0 3h2v1H0zM3 3h3v1H3zM0 4h6v1H0zM1 5h4v1H1zM2 6h2v1H2z'/></svg>");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 7px 7px;
+  }
+
+  input[type='checkbox']:indeterminate {
+    background-image: linear-gradient(
+      45deg,
+      var(--chrome-highlight) 25%,
+      transparent 25% 75%,
+      var(--chrome-highlight) 75%
+    );
+    background-size: 2px 2px;
+    background-color: var(--chrome-face);
+  }
+
+  input[type='radio']:checked {
+    background-image: radial-gradient(circle, var(--chrome-dark) 0 1.5px, transparent 2px);
+  }
+
+  input:is([type='checkbox'], [type='radio']):disabled:checked {
+    filter: opacity(0.5);
+  }
+
+  input:is([type='checkbox'], [type='radio']):focus-visible {
+    outline: 1px dotted var(--chrome-dark);
+    outline-offset: 2px;
+  }
+
+  label {
+    cursor: default;
+  }
+
+  /* ---- Sliders and bars ------------------------------------------------------------------- */
+
+  input[type='range'] {
+    width: 100%;
+    min-height: 1.5rem;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+  }
+
+  input[type='range']::-webkit-slider-runnable-track {
+    height: 4px;
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+  }
+
+  input[type='range']::-moz-range-track {
+    height: 0;
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    width: 11px;
+    height: 21px;
+    margin-top: -9px;
+    appearance: none;
+    background: var(--chrome-face);
+    border: 1px solid;
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+    border-radius: 0;
+    box-shadow: inset -1px -1px 0 var(--chrome-shadow);
+  }
+
+  input[type='range']::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 11px;
+    height: 21px;
+    background: var(--chrome-face);
+    border: 1px solid;
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+    border-radius: 0;
+    box-shadow: inset -1px -1px 0 var(--chrome-shadow);
+  }
+
+  progress,
+  meter {
+    box-sizing: border-box;
+    width: 12rem;
+    height: 1.25rem;
+    padding: 2px;
+    appearance: none;
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+    vertical-align: middle;
+  }
+
+  /* The classic bar is a row of separate blue blocks, not a smooth fill. */
+  progress::-webkit-progress-bar,
+  meter::-webkit-meter-bar {
+    background: transparent;
+    border: 0;
+  }
+
+  progress::-webkit-progress-value,
+  meter::-webkit-meter-optimum-value {
+    height: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--chrome-title-start) 0 8px,
+      transparent 8px 10px
+    );
+  }
+
+  progress::-moz-progress-bar,
+  meter::-moz-meter-bar {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--chrome-title-start) 0 8px,
+      transparent 8px 10px
+    );
+  }
+
+  /* ---- Structure ------------------------------------------------------------------------- */
+
+  fieldset {
+    min-width: 0;
+    padding: var(--space-sm) var(--space-md) var(--space-md);
+    border: 1px solid var(--chrome-shadow);
+    box-shadow:
+      1px 1px 0 var(--chrome-highlight),
+      inset 1px 1px 0 var(--chrome-highlight);
+  }
+
+  legend {
+    padding: 0 0.25rem;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--content-field);
+    border: 2px solid;
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+    box-shadow: inset 1px 1px 0 var(--chrome-dark);
+  }
+
+  caption {
+    padding: 0.25rem;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 0.25rem 0.5rem;
+    text-align: left;
+  }
+
+  /* Column headers are raised buttons, as in a Windows list view. */
+  th {
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+    box-shadow: inset -1px -1px 0 var(--chrome-shadow);
+  }
+
+  tbody tr:hover td {
+    background: var(--content-selection);
+    color: var(--content-selection-text);
+  }
+
+  /* A tree-view expander: a small box with + or - in it. */
+  summary {
+    cursor: default;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: '+';
+    display: inline-block;
+    box-sizing: border-box;
+    width: 0.9375rem;
+    height: 0.9375rem;
+    margin-right: 0.5rem;
+    background: var(--content-field);
+    border: 1px solid var(--chrome-shadow);
+    font-size: 0.75rem;
+    line-height: 0.8125rem;
+    text-align: center;
+    text-shadow: none;
+    vertical-align: -1px;
+  }
+
+  details[open] > summary::before {
+    content: '-';
+  }
+
+  details > :not(summary) {
+    margin-left: 1.4375rem;
+  }
+
+  /* A window: a title bar (the first <header>) over a raised face. */
+  dialog {
+    padding: 2px;
+    background: var(--chrome-face);
+    border: 2px solid;
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+    box-shadow: 1px 1px 0 var(--chrome-dark);
+    color: var(--content-text);
+  }
+
+  dialog::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  dialog > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding: 3px 4px;
+    background: linear-gradient(
+      90deg,
+      var(--chrome-title-start) 0%,
+      var(--chrome-title-end) 100%
+    );
+    color: var(--chrome-title-text);
+  }
+
+  dialog > header :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font-size: var(--font-size);
+  }
+
+  dialog > :not(header) {
+    margin: var(--space-md);
+  }
+}

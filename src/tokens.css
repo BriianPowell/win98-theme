@@ -1,0 +1,75 @@
+/*
+ * Colours and the font stack for the Windows 98 look. No fonts or images ship in this package;
+ * the app supplies its own @font-face for 'Windows 95' (or whatever it wants first in the stack).
+ *
+ * The names match powell-place's src/theme/desktop.css, so the two stay easy to compare:
+ * https://github.com/BriianPowell/powell-place
+ *
+ * Light is the default. Dark follows prefers-color-scheme, and data-theme="light" or
+ * data-theme="dark" on <html> forces one (Storybook's toolbar uses it).
+ */
+@layer win98 {
+  :root {
+    color-scheme: light dark;
+
+    /* Window chrome */
+    --chrome-face: #c0c0c0;
+    --chrome-face-hover: #dfdfdf;
+    --chrome-highlight: #ffffff;
+    --chrome-inner: #dfdfdf;
+    --chrome-shadow: #808080;
+    --chrome-dark: #000000;
+    --chrome-title-start: #000080;
+    --chrome-title-end: #1084d0;
+    --chrome-title-text: #ffffff;
+
+    /* Page content */
+    --content-face: #c0c0c0;
+    --content-panel: #ffffff;
+    /* Text fields stay white in both colour schemes, as they did on Windows. */
+    --content-field: #ffffff;
+    --content-text: #000000;
+    /* Disabled text and placeholders: darker than the classic #808080, which is only 2.3:1 on
+       the #c0c0c0 face. A white emboss on top keeps the "greyed out" look. */
+    --content-muted: #404040;
+    --content-link: #000080;
+    --content-link-hover: #0000ee;
+    --content-selection: #000080;
+    --content-selection-text: #ffffff;
+
+    /* Status colours, used by alerts, invalid fields and meters */
+    --status-danger: #c9190b;
+    --status-warning: #f0ab00;
+    --status-success: #3e8635;
+
+    /* Optional accent, for a variant title bar (the site's violet) */
+    --accent-violet: #6b4c9a;
+
+    --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+    --font-size: 0.875rem;
+    --font-size-small: 0.8125rem;
+    /* The Windows 95 pixel font has one weight, and the browser's faked bold smears it. Bold text
+       is drawn by doubling the glyph one pixel to the right instead. With a font that has a real
+       bold, set --font-weight-bold: 700 and --bold-shadow: none. */
+    --font-weight-bold: 400;
+    --bold-shadow: 1px 0 0 currentColor;
+
+    --scrollbar-size: 17px;
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 0.75rem;
+    --space-lg: 1.25rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --content-panel: #bdbab2;
+    }
+  }
+
+  :root[data-theme='dark'] {
+    --content-panel: #bdbab2;
+  }
+}

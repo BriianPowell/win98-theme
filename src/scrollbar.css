@@ -1,0 +1,125 @@
+/**
+ * Classic Windows 98 scrollbars for in-window content.
+ * WebKit: arrow buttons + dithered track + 3D thumb. Firefox: closest fallback via scrollbar-color.
+ */
+
+.win95Scrollbar {
+  scrollbar-width: auto;
+  scrollbar-color: var(--chrome-shadow) var(--chrome-face);
+  scrollbar-gutter: stable;
+}
+
+/* Up */
+.win95Scrollbar::-webkit-scrollbar-button:vertical:start:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M4 1 L7 6 H1 Z'/%3E%3C/svg%3E");
+}
+
+/* Down */
+.win95Scrollbar::-webkit-scrollbar-button:vertical:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M1 2 H7 L4 7 Z'/%3E%3C/svg%3E");
+}
+
+/* Left */
+.win95Scrollbar::-webkit-scrollbar-button:horizontal:start:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M1 4 L6 1 V7 Z'/%3E%3C/svg%3E");
+}
+
+/* Right */
+.win95Scrollbar::-webkit-scrollbar-button:horizontal:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%23000' d='M2 1 V7 L7 4 Z'/%3E%3C/svg%3E");
+}
+
+.win95Scrollbar::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+  background: var(--chrome-face);
+}
+
+.win95Scrollbar::-webkit-scrollbar-corner {
+  background: var(--chrome-face);
+  border: 1px solid;
+  border-color: var(--chrome-shadow) var(--chrome-highlight)
+    var(--chrome-highlight) var(--chrome-shadow);
+}
+
+.win95Scrollbar::-webkit-scrollbar-track {
+  background:
+    linear-gradient(
+      45deg,
+      var(--chrome-highlight) 25%,
+      transparent 25% 75%,
+      var(--chrome-highlight) 75%
+    ),
+    linear-gradient(
+      45deg,
+      var(--chrome-highlight) 25%,
+      transparent 25% 75%,
+      var(--chrome-highlight) 75%
+    ),
+    var(--chrome-face);
+  background-position:
+    0 0,
+    1px 1px;
+  background-size: 2px 2px;
+}
+
+.win95Scrollbar::-webkit-scrollbar-track:vertical {
+  border-left: 1px solid var(--chrome-shadow);
+  border-right: 1px solid var(--chrome-highlight);
+}
+
+.win95Scrollbar::-webkit-scrollbar-track:horizontal {
+  border-top: 1px solid var(--chrome-shadow);
+  border-bottom: 1px solid var(--chrome-highlight);
+}
+
+.win95Scrollbar::-webkit-scrollbar-thumb {
+  background: var(--chrome-face);
+  border: 2px solid;
+  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+    var(--chrome-highlight);
+  box-shadow:
+    inset -1px -1px 0 var(--chrome-shadow),
+    inset 1px 1px 0 #dfdfdf;
+}
+
+.win95Scrollbar::-webkit-scrollbar-thumb:vertical {
+  min-height: 32px;
+}
+
+.win95Scrollbar::-webkit-scrollbar-thumb:horizontal {
+  min-width: 32px;
+}
+
+.win95Scrollbar::-webkit-scrollbar-button {
+  display: block;
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+  appearance: none;
+  background-color: var(--chrome-face);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 9px 9px;
+  border: 2px solid;
+  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+    var(--chrome-highlight);
+  box-shadow:
+    inset -1px -1px 0 var(--chrome-shadow),
+    inset 1px 1px 0 #dfdfdf;
+}
+
+.win95Scrollbar::-webkit-scrollbar-button:vertical:start:increment,
+.win95Scrollbar::-webkit-scrollbar-button:vertical:end:decrement,
+.win95Scrollbar::-webkit-scrollbar-button:horizontal:start:increment,
+.win95Scrollbar::-webkit-scrollbar-button:horizontal:end:decrement {
+  display: none;
+}
+
+.win95Scrollbar::-webkit-scrollbar-button:active {
+  border-color: var(--chrome-shadow) var(--chrome-highlight)
+    var(--chrome-highlight) var(--chrome-shadow);
+  box-shadow:
+    inset 1px 1px 0 var(--chrome-dark),
+    inset -1px -1px 0 #dfdfdf;
+  background-position: 5px 5px;
+}
