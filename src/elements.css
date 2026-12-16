@@ -193,6 +193,17 @@
     font: inherit;
   }
 
+  /* The browser gives a file input its own font, and its button inherits that, so "Browse..." and
+     "No file selected." would stay in the system font. */
+  input[type='file'] {
+    font: inherit;
+    color: var(--content-text);
+  }
+
+  ::file-selector-button {
+    margin-right: 0.5rem;
+  }
+
   button:hover:not(:disabled),
   input:is([type='button'], [type='submit'], [type='reset']):hover:not(:disabled),
   ::file-selector-button:hover {
@@ -314,6 +325,56 @@
 
   select:disabled:not([multiple], [size]) {
     opacity: 0.7;
+  }
+
+  /* The open list. A native dropdown is drawn by the operating system, which CSS cannot touch, so
+     browsers that support customizable selects (Chrome and Edge 135+) get a picker styled like a
+     Windows 98 menu: a raised panel, flat rows, navy highlight. Other browsers keep their own list
+     and everything above still applies to the closed field. */
+  @supports (appearance: base-select) {
+    select:not([multiple], [size]),
+    select:not([multiple], [size])::picker(select) {
+      appearance: base-select;
+    }
+
+    /* The arrow is the background image above, so drop the browser's own. */
+    select:not([multiple], [size])::picker-icon {
+      display: none;
+    }
+
+    select:not([multiple], [size])::picker(select) {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 2px;
+      background: var(--content-field);
+      border: 2px solid;
+      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+        var(--chrome-highlight);
+      border-radius: 0;
+      box-shadow: inset -1px -1px 0 var(--chrome-shadow), inset 1px 1px 0 var(--chrome-face);
+      color: var(--content-text);
+    }
+
+    select:not([multiple], [size]) option {
+      padding: 0.125rem 0.375rem;
+      border-radius: 0;
+      font: inherit;
+    }
+
+    select:not([multiple], [size]) option::checkmark {
+      display: none;
+    }
+
+    select:not([multiple], [size]) option:is(:hover, :focus-visible, :checked) {
+      background: var(--content-selection);
+      color: var(--content-selection-text);
+    }
+
+    /* The listed rows are not buttons, whatever the select's own styling says. */
+    select:not([multiple], [size]) option:disabled {
+      color: var(--content-muted);
+      background: transparent;
+    }
   }
 
   select[multiple],
