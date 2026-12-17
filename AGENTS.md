@@ -14,6 +14,8 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - Look at the change. A passing build says nothing about how it renders: run `npm run storybook`
   (port 6006) or serve `storybook-static/` and screenshot the stories you touched, in both the Light
   and Dark toolbar themes.
+- Changed a `select` rule? Open the list in headless Chrome (`select.showPicker()` through the
+  DevTools protocol, with a user gesture) and look at it: a static screenshot never shows the list.
 - Node is not on the default PATH here; run `nix shell nixpkgs#nodejs_22 -c npm ...` or use direnv.
 
 ## Layout
@@ -24,6 +26,12 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - `scripts/build.mjs`: concatenates `src/` into `dist/` (`win98.css` is all three). No dependencies.
 - `stories/`: one Storybook story file per element group; each story is plain HTML.
 - `.storybook/`: config; `assets/` holds the demo font, which is deliberately not in the package.
+- `.github/workflows/pages.yml`: the `check` job (pre-commit, then `npm run check`) runs on pull
+  requests and `renovate/**` pushes; `deploy` publishes the Storybook to GitHub Pages from `main`.
+- `.github/rulesets/main.json` and `scripts/github-setup.sh [-n]`: the `main` branch ruleset and the
+  repo merge settings, applied with `gh`. The ruleset requires a status check named `check`, so
+  renaming that job means editing the ruleset too. Install the Renovate app on the repo before
+  running the script, or GitHub rejects the ruleset with a 422.
 
 ## Conventions
 
@@ -37,5 +45,10 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - The font has one weight. Bold is drawn with `--bold-shadow`, not `font-weight`.
 - Do not add the font, wallpapers or any other asset to the package or to `files` in
   `package.json`. The demo font under `.storybook/assets/` is for the Storybook site only.
+- A dropdown's open list can only be styled with customizable selects (`appearance: base-select`,
+  Chrome and Edge 135+), so those rules sit inside `@supports (appearance: base-select)`. Other
+  browsers keep their system list by design; do not add JavaScript to fake it.
+- A file input needs `font: inherit` of its own: the browser gives it a font, and its button
+  inherits that one.
 - Framework glue (PatternFly, Homepage) belongs in the consuming repo, not here.
 - Do not commit or push unless asked.
