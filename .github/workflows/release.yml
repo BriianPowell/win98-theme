@@ -1,0 +1,66 @@
+# Publishes a GitHub release when a version tag is pushed. Consumers install from the tag
+# (`npm install github:BriianPowell/win98-theme#v0.2.0`), so the tag is the release; the release
+# page adds generated notes (grouped by label, .github/release.yml) and the built files.
+#
+#   npm version minor --no-git-tag-version   # bumps package.json; commit it in a pull request
+#   git tag v0.2.0 <merged commit> && git push origin v0.2.0
+#
+# The tag must match package.json's version and point at a commit on main. A tag with a hyphen
+# (v0.2.0-rc.1) is marked as a pre-release.
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Tag is on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME is not on main; tag a commit that has been merged."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Tag matches package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version."
+            exit 1
+          fi
+
+      # The same check as CI, so a tag cannot ship a build that fails it.
+      - run: npm ci
+      - run: npm run check
+
+      - name: Pack
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          flags=(--verify-tag --generate-notes --title "$TAG")
+          case "$TAG" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$TAG" "${flags[@]}" "$RUNNER_TEMP"/briianpowell-win98-theme-*.tgz dist/win98.css

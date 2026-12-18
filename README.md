@@ -65,6 +65,17 @@ npm run check            # builds dist/ and the Storybook site (what CI runs)
 
 Stories are plain HTML in `stories/`. The Pages workflow publishes the Storybook from `main`.
 
+## Release
+
+1. In a pull request, bump the version: `npm version minor --no-git-tag-version` (or `patch`,
+   `major`). Merge it.
+2. Tag the merged commit and push the tag:
+   `git tag v0.2.0 && git push origin v0.2.0`.
+
+The Release workflow checks the tag against `package.json`, reruns the check, then creates the
+GitHub release with notes generated from the merged pull requests (grouped by label), the package
+tarball and `dist/win98.css`. A tag such as `v0.2.0-rc.1` is a pre-release.
+
 ## Credits
 
 The palette and font stack follow [powell.place](https://powell.place)

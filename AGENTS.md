@@ -28,6 +28,11 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - `.storybook/`: config; `assets/` holds the demo font, which is deliberately not in the package.
 - `.github/workflows/pages.yml`: the `check` job (pre-commit, then `npm run check`) runs on pull
   requests and `renovate/**` pushes; `deploy` publishes the Storybook to GitHub Pages from `main`.
+- `.github/workflows/release.yml` and `.github/release.yml`: pushing a tag `vX.Y.Z` that matches
+  `package.json` and is on `main` runs the check, then creates a GitHub release with generated
+  notes (grouped by pull request label), the `npm pack` tarball and `dist/win98.css`. Release by
+  bumping the version in a pull request, then tagging the merged commit. Never tag by hand without
+  the matching `package.json` bump: the workflow fails on a mismatch.
 - `.github/rulesets/main.json` and `scripts/github-setup.sh [-n]`: the `main` branch ruleset and the
   repo merge settings, applied with `gh`. The ruleset requires a status check named `check`, so
   renaming that job means editing the ruleset too. Install the Renovate app on the repo before
