@@ -456,6 +456,18 @@
     cursor: default;
   }
 
+  /* A label that wraps a checkbox or radio lays the two out on one centred line, so the box sits
+     at the middle of the text however tall the font is. */
+  label:has(> input:is([type='checkbox'], [type='radio'])) {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.125rem;
+  }
+
+  label > input:is([type='checkbox'], [type='radio']) {
+    vertical-align: baseline;
+  }
+
   /* ---- Sliders and bars ------------------------------------------------------------------- */
 
   input[type='range'] {
