@@ -5,6 +5,7 @@
 //   tokens.css     colours and the font stack only
 //   elements.css   the element styles (needs tokens.css loaded first)
 //   scrollbar.css  opt-in .win95Scrollbar class (needs tokens.css)
+//   dropdown.js    opt-in: the styled open list for browsers without customizable selects
 //
 // No dependencies, so `npm install` from a git tag (which runs `prepare`) works anywhere.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -30,4 +31,9 @@ await writeFile(
   banner + parts.map((n) => sources[n]).join('\n'),
 );
 
-console.log(`built dist/ (${parts.length + 1} files, ${pkg.version})`);
+await writeFile(
+  join(root, 'dist', 'dropdown.js'),
+  banner + (await readFile(join(root, 'src', 'dropdown.js'), 'utf8')),
+);
+
+console.log(`built dist/ (${parts.length + 2} files, ${pkg.version})`);

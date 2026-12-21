@@ -23,6 +23,9 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - `src/tokens.css`: colours, font stack, sizes. Names match powell-place's `src/theme/desktop.css`.
 - `src/elements.css`: the element styles, all inside `@layer win98`.
 - `src/scrollbar.css`: opt-in `.win95Scrollbar` class.
+- `src/dropdown.js`: optional, no dependencies. Draws the open list (`.win98-listbox`, styled in
+  `elements.css`) in browsers without customizable selects (Firefox, Safari); a no-op in Chrome and
+  Edge. Storybook imports it. Changing it means testing in Firefox as well as Chrome.
 - `scripts/build.mjs`: concatenates `src/` into `dist/` (`win98.css` is all three). No dependencies.
 - `stories/`: one Storybook story file per element group; each story is plain HTML.
 - `.storybook/`: config; `assets/` holds the demo font, which is deliberately not in the package.
@@ -52,7 +55,7 @@ Run these and fix failures before reporting a task done. Report which ones you r
   `package.json`. The demo font under `.storybook/assets/` is for the Storybook site only.
 - A dropdown's open list can only be styled with customizable selects (`appearance: base-select`,
   Chrome and Edge 135+), so those rules sit inside `@supports (appearance: base-select)`. Other
-  browsers keep their system list by design; do not add JavaScript to fake it.
+  browsers get the list from `src/dropdown.js` instead; keep the two looks in step.
 - A file input needs `font: inherit` of its own: the browser gives it a font, and its button
   inherits that one.
 - Framework glue (PatternFly, Homepage) belongs in the consuming repo, not here.

@@ -55,6 +55,20 @@ Headings, paragraphs, links, lists, blockquote, `hr`, `code`, `kbd`, `pre`, `mar
 read-only, disabled and invalid states; `fieldset`, `table`, `details`, `progress`, `meter`,
 `dialog` (with a `<header>` title bar) and `iframe`.
 
+## Dropdown lists in Firefox and Safari
+
+A `<select>` opens a list the operating system draws, which CSS cannot restyle. Chrome and Edge 135+
+support customizable selects, so the theme styles that list in CSS alone. For Firefox and Safari,
+import the optional script once:
+
+```js
+import '@briianpowell/win98-theme/dropdown.js';
+```
+
+It does nothing where CSS already handles the list. Elsewhere it shows a Windows 98 list in place of
+the system one, and choosing a row fires `input` and `change` on the select as usual. Multi-selects
+and list boxes are untouched.
+
 ## Develop
 
 ```sh

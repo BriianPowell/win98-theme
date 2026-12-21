@@ -2,6 +2,7 @@ import './preview.css';
 import '../src/tokens.css';
 import '../src/elements.css';
 import '../src/scrollbar.css';
+import '../src/dropdown.js';
 
 /** @type {import('@storybook/html-vite').Preview} */
 export default {

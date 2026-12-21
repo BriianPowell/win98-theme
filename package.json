@@ -18,11 +18,13 @@
     "./win98.css": "./dist/win98.css",
     "./tokens.css": "./dist/tokens.css",
     "./elements.css": "./dist/elements.css",
-    "./scrollbar.css": "./dist/scrollbar.css"
+    "./scrollbar.css": "./dist/scrollbar.css",
+    "./dropdown.js": "./dist/dropdown.js"
   },
   "style": "dist/win98.css",
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "./dist/dropdown.js"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
