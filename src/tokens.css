@@ -20,8 +20,11 @@
     --chrome-shadow: #808080;
     --chrome-dark: #000000;
     --chrome-title-start: #000080;
+    --chrome-title-mid: #1a5fad;
     --chrome-title-end: #1084d0;
     --chrome-title-text: #ffffff;
+    --chrome-title-inactive: #b5b5b5;
+    --chrome-face-pressed: #b8b8b8;
 
     /* Page content */
     --content-face: #c0c0c0;

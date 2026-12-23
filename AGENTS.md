@@ -25,6 +25,9 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - `src/scrollbar.css`: opt-in `.win95Scrollbar` class.
 - `src/classes.css`: opt-in `.win98-button`, `.win98-raised`, `.win98-inset`, `.win98-inset-chrome`
   and `.win98-sr-only` (the bevels by class; nothing changes until an element has one).
+- `src/window.css`: opt-in window chrome classes (`.win98-window`, `.win98-titlebar`, `.win98-toolbar`,
+  `.win98-tabs`, `.win98-statusbar`, `.win98-taskbar`, ...), used with `classes.css`. Look only: the app
+  positions the window and supplies icons and behaviour.
 - `src/dropdown.js`: optional, no dependencies. Draws the open list (`.win98-listbox`, styled in
   `elements.css`) in browsers without customizable selects (Firefox, Safari); a no-op in Chrome and
   Edge. Storybook imports it. Changing it means testing in Firefox as well as Chrome.

@@ -23,6 +23,7 @@
     "./elements.css": "./dist/elements.css",
     "./scrollbar.css": "./dist/scrollbar.css",
     "./classes.css": "./dist/classes.css",
+    "./window.css": "./dist/window.css",
     "./dropdown.js": "./dist/dropdown.js"
   },
   "style": "dist/win98.css",
