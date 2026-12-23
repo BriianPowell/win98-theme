@@ -11,14 +11,11 @@ fallback stack if you do not).
 
 ## Use it
 
-From a git tag (the `prepare` script builds `dist/` on install):
+From npm ([`@briianpowell/win98-theme`](https://www.npmjs.com/package/@briianpowell/win98-theme)):
 
 ```sh
-npm install git+https://github.com/BriianPowell/win98-theme.git#v0.1.0
+npm install @briianpowell/win98-theme
 ```
-
-Use the `git+https` form: npm turns the `github:` shorthand into an SSH URL in the lockfile, which a
-CI runner without a key cannot clone.
 
 ```css
 /* Your own font, then the theme. */
@@ -97,8 +94,9 @@ bypass the branch ruleset. `package.json` in the repository keeps the placeholde
   `@briianpowell/*`); without it that step is skipped.
 - If a release job fails, use "Re-run failed jobs": the version is decided once, and one already on
   npm is skipped.
-- Installing from a git tag (`git+https://...#vX.Y.Z`) works but reports the placeholder version;
-  install from npm to get the real one.
+- Install from npm. A git install (`git+https://github.com/BriianPowell/win98-theme.git#vX.Y.Z`;
+  use `git+https`, because the `github:` shorthand becomes an SSH URL in the lockfile) also builds on
+  install, but it reports the placeholder version.
 
 ## Credits
 

@@ -7,7 +7,7 @@
 //   scrollbar.css  opt-in .win95Scrollbar class (needs tokens.css)
 //   dropdown.js    opt-in: the styled open list for browsers without customizable selects
 //
-// No dependencies, so `npm install` from a git tag (which runs `prepare`) works anywhere.
+// No dependencies, so `npm install` from a git tag (which runs `prepare`) also works anywhere.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
