@@ -1,40 +1,105 @@
-# Publishes a GitHub release when a version tag is pushed. Consumers install from the tag
-# (`npm install github:BriianPowell/win98-theme#v0.2.0`), so the tag is the release; the release
-# page adds generated notes (grouped by label, .github/release.yml) and the built files. With the
-# NPM_TOKEN secret set it also publishes the version to npm.
+# Cuts a release. Run it from the Actions tab (Release > Run workflow) or the CLI, choosing how to
+# bump the version:
 #
-#   npm version minor --no-git-tag-version   # bumps package.json; commit it in a pull request
-#   git tag v0.2.0 <merged commit> && git push origin v0.2.0
+#   gh workflow run release.yml -f bump=minor      # major | minor | patch
 #
-# The tag must match package.json's version and point at a commit on main. A tag with a hyphen
-# (v0.2.0-rc.1) is marked as a pre-release.
+# The `bump` job raises the version in package.json (and the lockfile), commits it to main as
+# "Release vX.Y.Z" and pushes an annotated tag. The `release` job then checks the tag, reruns the
+# checks, builds, publishes to npm when the NPM_TOKEN secret exists, and creates the GitHub release
+# with notes generated from the merged pull requests (grouped by label, .github/release.yml), the
+# package tarball and dist/win98.css. A failed `release` job can be re-run from the Actions tab
+# ("Re-run failed jobs") without bumping the version a second time.
+#
+# Pushing a version tag by hand (v0.2.1, or a pre-release such as v0.3.0-rc.1) still works: the
+# `bump` job is skipped and the `release` job runs on that tag. The tag must match package.json's
+# version and point at a commit on main. A tag with a hyphen is a pre-release (npm dist-tag `next`).
+#
+# Why the bump commit can go straight to main: the `main` ruleset requires pull requests, and the
+# GitHub Actions app is on its bypass list (.github/rulesets/main.json) so this workflow can push.
 name: Release
 
 on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: How to raise the version
+        type: choice
+        required: true
+        options: [patch, minor, major]
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+*']
 
 permissions:
   contents: read
 
+# One release at a time; a second run waits instead of racing the first for main.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  bump:
+    name: bump version
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - name: Only from main
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Run this workflow from main (it was run from $GITHUB_REF)."
+            exit 1
+          fi
+
+      # Actions are pinned by commit SHA (tag in the comment) so a moved tag cannot change what
+      # runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          # The default token is kept: it pushes the commit and the tag below.
+          persist-credentials: true
+
+      - name: Bump, commit and tag
+        id: bump
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          version="$(npm version "$BUMP" --no-git-tag-version | sed 's/^v//')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "Release v$version"
+          git tag -a "v$version" -m "v$version"
+          # If main moved since the checkout, this is rejected and nothing is published.
+          git push origin HEAD:main "v$version"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
   release:
     name: release
+    needs: bump
+    # Runs after a bump, and also on a pushed tag (where `bump` is skipped). Not after a failed bump.
+    if: ${{ !cancelled() && (needs.bump.result == 'success' || needs.bump.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write # npm provenance
+    env:
+      TAG: ${{ needs.bump.outputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.bump.outputs.tag || github.ref }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Tag is on main
         run: |
           git fetch --no-tags origin main
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
-            echo "::error::$GITHUB_REF_NAME is not on main; tag a commit that has been merged."
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$TAG is not on main; tag a commit that has been merged."
             exit 1
           fi
 
@@ -47,8 +112,8 @@ jobs:
       - name: Tag matches package.json
         run: |
           version="$(node -p "require('./package.json').version")"
-          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version."
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG does not match package.json version $version."
             exit 1
           fi
 
@@ -66,7 +131,6 @@ jobs:
       - name: Publish to npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          TAG: ${{ github.ref_name }}
         run: |
           if [ -z "$NODE_AUTH_TOKEN" ]; then
             echo "NPM_TOKEN is not set; skipping npm publish."
@@ -85,8 +149,11 @@ jobs:
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping."
+            exit 0
+          fi
           flags=(--verify-tag --generate-notes --title "$TAG")
           case "$TAG" in *-*) flags+=(--prerelease) ;; esac
           gh release create "$TAG" "${flags[@]}" "$RUNNER_TEMP"/briianpowell-win98-theme-*.tgz dist/win98.css

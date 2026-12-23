@@ -84,18 +84,20 @@ Stories are plain HTML in `stories/`. The Pages workflow publishes the Storybook
 
 ## Release
 
-1. In a pull request, bump the version: `npm version minor --no-git-tag-version` (or `patch`,
-   `major`). Merge it.
-2. Tag the merged commit and push the tag:
-   `git tag v0.2.0 && git push origin v0.2.0`.
+Run the Release workflow and choose the bump (Actions > Release > Run workflow, or
+`gh workflow run release.yml -f bump=minor`; `major`, `minor` or `patch`). It raises the version in
+`package.json`, commits `Release vX.Y.Z` to `main`, tags it, reruns the checks, publishes to npm,
+and creates the GitHub release with notes generated from the merged pull requests (grouped by
+label), the package tarball and `dist/win98.css`.
 
-The Release workflow checks the tag against `package.json`, reruns the check, then creates the
-GitHub release with notes generated from the merged pull requests (grouped by label), the package
-tarball and `dist/win98.css`. A tag such as `v0.2.0-rc.1` is a pre-release.
-
-If the repository has an `NPM_TOKEN` secret (an npm token that can publish `@briianpowell/*`), the
-same run publishes that version to npm with provenance; a pre-release goes to the `next` dist-tag
-and never becomes `latest`. Without the secret the npm step is skipped.
+- npm publishing needs an `NPM_TOKEN` repository secret (a token that can publish
+  `@briianpowell/*`); without it that step is skipped. A pre-release tag (`v0.3.0-rc.1`, pushed by
+  hand) goes to the `next` dist-tag and never becomes `latest`.
+- The version commit goes straight to `main`: the GitHub Actions app is on the `main` ruleset's
+  bypass list so the workflow can push.
+- If the release job fails after the bump, use "Re-run failed jobs"; the version is not bumped twice.
+- Pushing a tag by hand (`git tag -a v0.2.1 -m v0.2.1 && git push origin v0.2.1`) still works, as
+  long as it matches `package.json` and is on `main`.
 
 ## Credits
 
