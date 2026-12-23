@@ -14,8 +14,11 @@ fallback stack if you do not).
 From a git tag (the `prepare` script builds `dist/` on install):
 
 ```sh
-npm install github:BriianPowell/win98-theme#v0.1.0
+npm install git+https://github.com/BriianPowell/win98-theme.git#v0.1.0
 ```
+
+Use the `git+https` form: npm turns the `github:` shorthand into an SSH URL in the lockfile, which a
+CI runner without a key cannot clone.
 
 ```css
 /* Your own font, then the theme. */
@@ -89,6 +92,10 @@ Stories are plain HTML in `stories/`. The Pages workflow publishes the Storybook
 The Release workflow checks the tag against `package.json`, reruns the check, then creates the
 GitHub release with notes generated from the merged pull requests (grouped by label), the package
 tarball and `dist/win98.css`. A tag such as `v0.2.0-rc.1` is a pre-release.
+
+If the repository has an `NPM_TOKEN` secret (an npm token that can publish `@briianpowell/*`), the
+same run publishes that version to npm with provenance; a pre-release goes to the `next` dist-tag
+and never becomes `latest`. Without the secret the npm step is skipped.
 
 ## Credits
 

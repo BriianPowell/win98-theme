@@ -1,6 +1,7 @@
 # Publishes a GitHub release when a version tag is pushed. Consumers install from the tag
 # (`npm install github:BriianPowell/win98-theme#v0.2.0`), so the tag is the release; the release
-# page adds generated notes (grouped by label, .github/release.yml) and the built files.
+# page adds generated notes (grouped by label, .github/release.yml) and the built files. With the
+# NPM_TOKEN secret set it also publishes the version to npm.
 #
 #   npm version minor --no-git-tag-version   # bumps package.json; commit it in a pull request
 #   git tag v0.2.0 <merged commit> && git push origin v0.2.0
@@ -22,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write # npm provenance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,6 +42,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+          registry-url: https://registry.npmjs.org
 
       - name: Tag matches package.json
         run: |
@@ -55,6 +58,29 @@ jobs:
 
       - name: Pack
         run: npm pack --pack-destination "$RUNNER_TEMP"
+
+      # Publishes to npm when the NPM_TOKEN secret exists (Settings > Secrets and variables >
+      # Actions); without it this step is skipped and the release is GitHub-only. A version that is
+      # already on npm is skipped too, so a rerun after a failed release does not fail here.
+      # --provenance signs the package with this workflow's identity (needs id-token: write).
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN is not set; skipping npm publish."
+            exit 0
+          fi
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "$name@$version is already on npm; skipping."
+            exit 0
+          fi
+          dist_tag=latest
+          case "$TAG" in *-*) dist_tag=next ;; esac
+          npm publish --access public --provenance --tag "$dist_tag"
 
       - name: Create the release
         env:
