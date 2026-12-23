@@ -1,22 +1,24 @@
-# Cuts a release in two steps, with no way around the `main` ruleset (it requires a reviewed PR).
+# Cuts a release. Run this workflow with a bump type (Actions > Release > Run workflow, or
+# `gh workflow run release.yml -f bump=minor`; major | minor | patch):
 #
-# 1. Run this workflow with a bump type (Actions > Release > Run workflow, or
-#    `gh workflow run release.yml -f bump=minor`; major | minor | patch). The `prepare` job raises
-#    the version in package.json and the lockfile, pushes a `release/vX.Y.Z` branch, opens a
-#    "Release vX.Y.Z" pull request, starts the `check` workflow on it (a pull request created with
-#    the workflow token does not trigger checks by itself) and turns on auto-merge.
-# 2. You approve the pull request. When it merges, the push to main runs this workflow again: the
-#    `detect` job sees a version in package.json that has no release yet, and the `release` job
-#    reruns the checks, publishes to npm when the NPM_TOKEN secret exists, and creates the GitHub
-#    release (and its tag) with notes generated from the merged pull requests (grouped by label,
-#    .github/release.yml), the package tarball and dist/win98.css.
+# 1. The `bump` job raises the version in package.json and the lockfile and pushes the commit
+#    "Release vX.Y.Z" straight to main, so the version in the repository always matches what is
+#    published.
+# 2. That push to main runs this workflow again: the `detect` job sees a version in package.json
+#    that has no GitHub release yet, and the `release` job reruns the checks, publishes to npm when
+#    the NPM_TOKEN secret exists, and creates the GitHub release (and its tag) with notes generated
+#    from the merged pull requests (grouped by label, .github/release.yml), the package tarball and
+#    dist/win98.css.
 #
 # Re-running a failed `release` job is safe: a version already on npm, or already released, is
 # skipped. A version with a hyphen (0.3.0-rc.1, set by hand in a pull request) is a pre-release and
 # goes to the npm dist-tag `next`.
 #
-# One repository setting is needed: Settings > Actions > General > Workflow permissions > "Allow
-# GitHub Actions to create and approve pull requests".
+# How the push gets past the `main` ruleset (which requires a reviewed pull request): the workflow
+# token cannot be a bypass actor, so `bump` pushes with a repository deploy key (write access),
+# which the ruleset lists as a bypass actor (.github/rulesets/main.json). The private key is the
+# RELEASE_DEPLOY_KEY secret of the `release` environment, which only runs from main. A push made
+# with a deploy key (unlike the workflow token) also starts the follow-up workflows.
 name: Release
 
 on:
@@ -40,14 +42,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  prepare:
-    name: open release pull request
+  bump:
+    name: bump version
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
-      actions: write # to start the check workflow on the release branch
+    # Holds RELEASE_DEPLOY_KEY and only runs from main (environment branch policy).
+    environment: release
     steps:
       - name: Only from main
         run: |
@@ -61,33 +61,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          # The default token is kept: it pushes the release branch below.
-          persist-credentials: true
+          # Check out and push over SSH with the deploy key, not the workflow token.
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
 
-      - name: Bump, push the branch, open the pull request
+      - name: Bump and push to main
         env:
           BUMP: ${{ inputs.bump }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           version="$(npm version "$BUMP" --no-git-tag-version | sed 's/^v//')"
-          branch="release/v$version"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
           git add package.json package-lock.json
           git commit -m "Release v$version"
-          git push origin "$branch"
-
-          # Keeps release pull requests out of the generated release notes (.github/release.yml).
-          gh label create skip-changelog --description "Left out of release notes" 2>/dev/null || true
-          gh pr create --base main --head "$branch" --label skip-changelog \
-            --title "Release v$version" \
-            --body "Raises the version to $version ($BUMP). Merging publishes it: npm (when NPM_TOKEN is set) and a GitHub release."
-
-          # Pull requests opened with the workflow token start no checks, so start them by hand.
-          gh workflow run pages.yml --ref "$branch"
-          # Merges by itself once the review and the check are in.
-          gh pr merge "$branch" --auto --squash || echo "Auto-merge was not enabled; merge the pull request by hand."
+          # If main moved since the checkout this is rejected and nothing is released.
+          git push origin HEAD:main
 
   detect:
     name: find unreleased version

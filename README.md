@@ -85,18 +85,21 @@ Stories are plain HTML in `stories/`. The Pages workflow publishes the Storybook
 ## Release
 
 Run the Release workflow and choose the bump (Actions > Release > Run workflow, or
-`gh workflow run release.yml -f bump=minor`; `major`, `minor` or `patch`). It opens a
-"Release vX.Y.Z" pull request that raises the version in `package.json`, starts the checks on it
-and turns on auto-merge. Approve the pull request; when it merges, the workflow publishes to npm
-and creates the GitHub release (and tag) with notes generated from the merged pull requests
-(grouped by label), the package tarball and `dist/win98.css`.
+`gh workflow run release.yml -f bump=minor`; `major`, `minor` or `patch`). It raises the version in
+`package.json`, pushes the commit `Release vX.Y.Z` to `main` (so the repository's version always
+matches what is published), reruns the checks, publishes to npm and creates the GitHub release and
+tag, with notes generated from the merged pull requests (grouped by label), the package tarball and
+`dist/win98.css`.
 
 - npm publishing needs an `NPM_TOKEN` repository secret (a token that can publish
   `@briianpowell/*`); without it that step is skipped.
-- Needs Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and
-  approve pull requests" turned on.
+- The version commit goes straight to `main` using a repository deploy key (write access), which is
+  on the `main` ruleset's bypass list. Its private key is the `RELEASE_DEPLOY_KEY` secret of the
+  `release` environment, which only runs from `main`. To rotate it, delete the deploy key, create a
+  new one with `gh repo deploy-key add`, and set the secret again with `gh secret set
+  RELEASE_DEPLOY_KEY --env release`.
 - If a release job fails, use "Re-run failed jobs": a version already on npm or already released is
-  skipped. To abandon a release, close the pull request and delete its `release/vX.Y.Z` branch.
+  skipped.
 - A version with a hyphen (`0.3.0-rc.1`, set in a pull request by hand) is a pre-release and goes
   to the `next` dist-tag, never `latest`.
 

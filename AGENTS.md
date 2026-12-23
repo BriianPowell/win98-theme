@@ -32,12 +32,13 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - `.github/workflows/pages.yml`: the `check` job (pre-commit, then `npm run check`) runs on pull
   requests and `renovate/**` pushes; `deploy` publishes the Storybook to GitHub Pages from `main`.
 - `.github/workflows/release.yml` and `.github/release.yml`: run the workflow with a `bump` input
-  (`gh workflow run release.yml -f bump=minor`). It opens a "Release vX.Y.Z" pull request that
-  raises `package.json`; once that merges, a push to `main` with a version that has no GitHub
-  release reruns the check, publishes to npm when the `NPM_TOKEN` secret exists (skipped
-  otherwise; a version already on npm is skipped) and creates the release and tag with generated
+  (`gh workflow run release.yml -f bump=minor`). The `bump` job pushes `Release vX.Y.Z` (the new
+  `package.json` version) straight to `main` with a deploy key that is a ruleset bypass actor
+  (`RELEASE_DEPLOY_KEY` in the `release` environment). That push reruns the workflow: a `main`
+  version with no GitHub release reruns the check, publishes to npm when the `NPM_TOKEN` secret
+  exists (a version already on npm is skipped) and creates the release and tag with generated
   notes (grouped by pull request label), the `npm pack` tarball and `dist/win98.css`. Do not bump
-  the version by hand when you mean to release. Never put a token in a file.
+  the version by hand when you mean to release. Never put a token or key in a file.
 - `.github/rulesets/main.json` and `scripts/github-setup.sh [-n]`: the `main` branch ruleset and the
   repo merge settings, applied with `gh`. The ruleset requires a status check named `check`, so
   renaming that job means editing the ruleset too. Install the Renovate app on the repo before
