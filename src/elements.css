@@ -726,4 +726,47 @@
   dialog > :not(header) {
     margin: var(--space-md);
   }
+
+  /* ---- Windows High Contrast / forced colors -------------------------------------------------- */
+  /* In forced-colors mode the browser replaces the palette with the user's system colours and drops
+     box-shadow. Borders and outlines survive, so buttons, fields and panels stay visible, but the
+     controls drawn with background images (checkmarks, the select arrow) would lose their drawing,
+     so those go back to the native look, which follows the system colours. The meter and progress
+     bars keep their frame and get a solid system-colour fill instead of the blue blocks. */
+  @media (forced-colors: active) {
+    input:is([type='checkbox'], [type='radio'], [type='range']),
+    select:not([multiple], [size]) {
+      appearance: auto;
+      background-image: none;
+    }
+
+    /* !important on the system-colour fills: a plain declaration here lost to the rule above in
+       Chrome's forced-colors mode. Separate rules: a browser drops a whole rule when one selector in it is a pseudo-element it
+       does not know. */
+    progress::-webkit-progress-value,
+    meter::-webkit-meter-optimum-value,
+    meter::-webkit-meter-suboptimum-value,
+    meter::-webkit-meter-even-less-good-value {
+      forced-color-adjust: none;
+      background: Highlight !important;
+    }
+
+    progress::-moz-progress-bar,
+    meter::-moz-meter-bar {
+      forced-color-adjust: none;
+      background: Highlight !important;
+    }
+
+    dialog > header {
+      forced-color-adjust: none;
+      background: ActiveCaption !important;
+      color: CaptionText;
+    }
+
+    .win98-listbox [role='option'][data-active] {
+      forced-color-adjust: none;
+      background: Highlight !important;
+      color: HighlightText;
+    }
+  }
 }

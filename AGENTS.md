@@ -23,6 +23,8 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - `src/tokens.css`: colours, font stack, sizes. Names match powell-place's `src/theme/desktop.css`.
 - `src/elements.css`: the element styles, all inside `@layer win98`.
 - `src/scrollbar.css`: opt-in `.win95Scrollbar` class.
+- `src/classes.css`: opt-in `.win98-button`, `.win98-raised`, `.win98-inset`, `.win98-inset-chrome`
+  and `.win98-sr-only` (the bevels by class; nothing changes until an element has one).
 - `src/dropdown.js`: optional, no dependencies. Draws the open list (`.win98-listbox`, styled in
   `elements.css`) in browsers without customizable selects (Firefox, Safari); a no-op in Chrome and
   Edge. Storybook imports it. Changing it means testing in Firefox as well as Chrome.

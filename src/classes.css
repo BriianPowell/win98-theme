@@ -1,0 +1,99 @@
+/*
+ * Opt-in classes for the Windows 98 looks. Load tokens.css first.
+ *
+ * elements.css restyles bare elements, so loading it changes every <button>, <input> and <table>
+ * on the page. This file changes nothing until an element has one of these classes, so an app can
+ * use the bevels (or a framework's own markup can borrow them) without restyling the rest. It is
+ * the same raised and sunken recipes as elements.css (see the notes at the top of that file).
+ *
+ * The classes draw the look only: borders, colours, the pressed state and the focus rectangle.
+ * Size and space them yourself (padding, min-width, display).
+ *
+ * Like the rest of the package this is in @layer win98, so the app's own unlayered CSS wins.
+ *
+ *   .win98-button           a push button; add .win98-button-pressed (or aria-pressed="true") for the
+ *                           pressed look, which is also what :active draws
+ *   .win98-raised           a raised panel on the window face
+ *   .win98-inset            a sunken panel on the content colour (like a text field's well)
+ *   .win98-inset-chrome     a sunken panel on the window face (like a status bar cell)
+ *   .win98-sr-only          hides something visually but keeps it for screen readers
+ */
+@layer win98 {
+  .win98-button {
+    appearance: none;
+    border: 2px solid;
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+    background: var(--chrome-face);
+    box-shadow:
+      inset -1px -1px 0 var(--chrome-shadow),
+      inset 1px 1px 0 var(--chrome-inner);
+    color: var(--content-text);
+    cursor: default;
+    outline: none;
+  }
+
+  .win98-button:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--chrome-face-hover);
+  }
+
+  .win98-button:active:not(:disabled, [aria-disabled='true']),
+  .win98-button-pressed,
+  .win98-button[aria-pressed='true'] {
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+    box-shadow:
+      inset 1px 1px 0 var(--chrome-dark),
+      inset -1px -1px 0 var(--chrome-inner);
+  }
+
+  .win98-button:focus-visible {
+    outline: 1px dotted var(--chrome-dark);
+    outline-offset: -5px;
+  }
+
+  .win98-button:disabled,
+  .win98-button[aria-disabled='true'] {
+    color: var(--content-muted);
+    cursor: not-allowed;
+    text-shadow: 1px 1px 0 var(--chrome-highlight);
+  }
+
+  .win98-raised,
+  .win98-inset,
+  .win98-inset-chrome {
+    border: 2px solid;
+  }
+
+  .win98-raised {
+    background: var(--chrome-face);
+    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+  }
+
+  .win98-inset,
+  .win98-inset-chrome {
+    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+  }
+
+  .win98-inset {
+    background: var(--content-panel);
+  }
+
+  .win98-inset-chrome {
+    background: var(--chrome-face);
+  }
+
+  .win98-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
