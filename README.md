@@ -85,19 +85,20 @@ Stories are plain HTML in `stories/`. The Pages workflow publishes the Storybook
 ## Release
 
 Run the Release workflow and choose the bump (Actions > Release > Run workflow, or
-`gh workflow run release.yml -f bump=minor`; `major`, `minor` or `patch`). It raises the version in
-`package.json`, commits `Release vX.Y.Z` to `main`, tags it, reruns the checks, publishes to npm,
-and creates the GitHub release with notes generated from the merged pull requests (grouped by
-label), the package tarball and `dist/win98.css`.
+`gh workflow run release.yml -f bump=minor`; `major`, `minor` or `patch`). It opens a
+"Release vX.Y.Z" pull request that raises the version in `package.json`, starts the checks on it
+and turns on auto-merge. Approve the pull request; when it merges, the workflow publishes to npm
+and creates the GitHub release (and tag) with notes generated from the merged pull requests
+(grouped by label), the package tarball and `dist/win98.css`.
 
 - npm publishing needs an `NPM_TOKEN` repository secret (a token that can publish
-  `@briianpowell/*`); without it that step is skipped. A pre-release tag (`v0.3.0-rc.1`, pushed by
-  hand) goes to the `next` dist-tag and never becomes `latest`.
-- The version commit goes straight to `main`: the GitHub Actions app is on the `main` ruleset's
-  bypass list so the workflow can push.
-- If the release job fails after the bump, use "Re-run failed jobs"; the version is not bumped twice.
-- Pushing a tag by hand (`git tag -a v0.2.1 -m v0.2.1 && git push origin v0.2.1`) still works, as
-  long as it matches `package.json` and is on `main`.
+  `@briianpowell/*`); without it that step is skipped.
+- Needs Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and
+  approve pull requests" turned on.
+- If a release job fails, use "Re-run failed jobs": a version already on npm or already released is
+  skipped. To abandon a release, close the pull request and delete its `release/vX.Y.Z` branch.
+- A version with a hyphen (`0.3.0-rc.1`, set in a pull request by hand) is a pre-release and goes
+  to the `next` dist-tag, never `latest`.
 
 ## Credits
 
