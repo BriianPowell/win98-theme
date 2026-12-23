@@ -1,37 +1,25 @@
-# Cuts a release. Run this workflow with a bump type (Actions > Release > Run workflow, or
-# `gh workflow run release.yml -f bump=minor`; major | minor | patch):
+# Cuts a release. Run it with a bump type (Actions > Release > Run workflow, or
+# `gh workflow run release.yml -f bump=minor`; major | minor | patch).
 #
-# 1. The `bump` job raises the version in package.json and the lockfile and pushes the commit
-#    "Release vX.Y.Z" straight to main, so the version in the repository always matches what is
-#    published.
-# 2. That push to main runs this workflow again: the `detect` job sees a version in package.json
-#    that has no GitHub release yet, and the `release` job reruns the checks, publishes to npm when
-#    the NPM_TOKEN secret exists, and creates the GitHub release (and its tag) with notes generated
-#    from the merged pull requests (grouped by label, .github/release.yml), the package tarball and
-#    dist/win98.css.
+# The git tag is the version. Nothing is committed to main: the `version` job works the next
+# version out from the latest vX.Y.Z tag, and the `release` job stamps it into package.json inside
+# the job only, reruns the checks, publishes to npm when the NPM_TOKEN secret exists, and creates
+# the GitHub release (and its tag) on the commit it built, with notes generated from the merged
+# pull requests (grouped by label, .github/release.yml), the package tarball and dist/win98.css.
+# package.json in the repository keeps the placeholder version 0.0.0-development.
 #
-# Re-running a failed `release` job is safe: a version already on npm, or already released, is
-# skipped. A version with a hyphen (0.3.0-rc.1, set by hand in a pull request) is a pre-release and
-# goes to the npm dist-tag `next`.
-#
-# How the push gets past the `main` ruleset (which requires a reviewed pull request): the workflow
-# token cannot be a bypass actor, so `bump` pushes with a repository deploy key (write access),
-# which the ruleset lists as a bypass actor (.github/rulesets/main.json). The private key is the
-# RELEASE_DEPLOY_KEY secret of the `release` environment, which only runs from main. A push made
-# with a deploy key (unlike the workflow token) also starts the follow-up workflows.
+# Re-running a failed job is safe: the version is decided once, by the `version` job, and a
+# version already on npm is skipped.
 name: Release
 
 on:
   workflow_dispatch:
     inputs:
       bump:
-        description: How to raise the version
+        description: How to raise the latest released version
         type: choice
         required: true
         options: [patch, minor, major]
-  push:
-    branches: [main]
-    paths: [package.json]
 
 permissions:
   contents: read
@@ -42,12 +30,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  bump:
-    name: bump version
-    if: github.event_name == 'workflow_dispatch'
+  version:
+    name: next version
     runs-on: ubuntu-latest
-    # Holds RELEASE_DEPLOY_KEY and only runs from main (environment branch policy).
-    environment: release
+    outputs:
+      version: ${{ steps.next.outputs.version }}
     steps:
       - name: Only from main
         run: |
@@ -60,55 +47,40 @@ jobs:
       # runs here.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
-          # Check out and push over SSH with the deploy key, not the workflow token.
-          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+          fetch-depth: 0 # all tags
+          persist-credentials: false
 
-      - name: Bump and push to main
+      - name: Work out the next version
+        id: next
         env:
           BUMP: ${{ inputs.bump }}
         run: |
-          version="$(npm version "$BUMP" --no-git-tag-version | sed 's/^v//')"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json
-          git commit -m "Release v$version"
-          # If main moved since the checkout this is rejected and nothing is released.
-          git push origin HEAD:main
-
-  detect:
-    name: find unreleased version
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.detect.outputs.tag }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      # package.json also changes for dependency updates; only a version with no release counts.
-      - name: Is this version already released?
-        id: detect
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="v$(node -p "require('./package.json').version")"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "$tag is already released; nothing to do."
-          else
-            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          latest="$(git tag --list 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)"
+          latest="${latest:-v0.0.0}"
+          IFS=. read -r major minor patch <<< "${latest#v}"
+          case "$BUMP" in
+            major) major=$((major + 1)); minor=0; patch=0 ;;
+            minor) minor=$((minor + 1)); patch=0 ;;
+            patch) patch=$((patch + 1)) ;;
+            *) echo "::error::Unknown bump '$BUMP'."; exit 1 ;;
+          esac
+          version="$major.$minor.$patch"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "::error::v$version already exists."
+            exit 1
           fi
+          echo "$latest -> v$version ($BUMP)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
   release:
     name: release
-    needs: detect
-    if: needs.detect.outputs.tag != ''
+    needs: version
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write # npm provenance
     env:
-      TAG: ${{ needs.detect.outputs.tag }}
+      VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -120,8 +92,15 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
 
-      # The same check as CI, so a version cannot ship a build that fails it.
       - run: npm ci
+
+      # Stamp the version into package.json and the lockfile for this job only (nothing is
+      # committed). It goes in before the build because the build puts the version in the banner of
+      # the files in dist/.
+      - name: Set the version
+        run: npm version "$VERSION" --no-git-tag-version
+
+      # The same check as CI, so a version cannot ship a build that fails it.
       - run: npm run check
 
       - name: Pack
@@ -140,20 +119,16 @@ jobs:
             exit 0
           fi
           name="$(node -p "require('./package.json').name")"
-          version="$(node -p "require('./package.json').version")"
-          if npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "$name@$version is already on npm; skipping."
+          if npm view "$name@$VERSION" version >/dev/null 2>&1; then
+            echo "$name@$VERSION is already on npm; skipping."
             exit 0
           fi
-          dist_tag=latest
-          case "$TAG" in *-*) dist_tag=next ;; esac
-          npm publish --access public --provenance --tag "$dist_tag"
+          npm publish --access public --provenance
 
-      # Creates the tag too, on the commit this run is for.
+      # Creates the tag too, on the commit this run built.
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          flags=(--target "$GITHUB_SHA" --generate-notes --title "$TAG")
-          case "$TAG" in *-*) flags+=(--prerelease) ;; esac
-          gh release create "$TAG" "${flags[@]}" "$RUNNER_TEMP"/briianpowell-win98-theme-*.tgz dist/win98.css
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --generate-notes --title "v$VERSION" \
+            "$RUNNER_TEMP"/briianpowell-win98-theme-*.tgz dist/win98.css

@@ -1,6 +1,6 @@
 {
   "name": "@briianpowell/win98-theme",
-  "version": "0.2.0",
+  "version": "0.0.0-development",
   "description": "Windows 98 styles for bare HTML elements: colours, bevels and form controls, no classes needed.",
   "homepage": "https://github.com/BriianPowell/win98-theme",
   "repository": {
