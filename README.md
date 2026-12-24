@@ -95,8 +95,9 @@ label), the package tarball and `dist/win98.css`. Nothing is pushed to `main`, s
 bypass the branch ruleset. `package.json` in the repository keeps the placeholder version
 `0.0.0-development`; read the real version from the tags, the releases page or npm.
 
-- npm publishing needs an `NPM_TOKEN` repository secret (a token that can publish
-  `@briianpowell/*`); without it that step is skipped.
+- npm publishing uses trusted publishing (OIDC): there is no token. The package's Trusted Publisher
+  setting on npmjs.com names this repository and the workflow file `release.yml` (the name must
+  match exactly), and npm adds provenance on its own.
 - If a release job fails, use "Re-run failed jobs": the version is decided once, and one already on
   npm is skipped.
 - Install from npm. A git install (`git+https://github.com/BriianPowell/win98-theme.git#vX.Y.Z`;

@@ -39,7 +39,8 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - `.github/workflows/release.yml` and `.github/release.yml`: run the workflow with a `bump` input
   (`gh workflow run release.yml -f bump=minor`). The tag is the version: the workflow derives it from
   the latest `vX.Y.Z` tag, stamps it into `package.json` inside the job only (the build banner uses
-  it), publishes to npm when the `NPM_TOKEN` secret exists (a version already on npm is skipped) and
+  it), publishes to npm with trusted publishing, no token (the Trusted Publisher on npmjs.com must name
+  `release.yml` exactly; a version already on npm is skipped) and
   creates the release and tag with generated notes (grouped by pull request label), the `npm pack`
   tarball and `dist/win98.css`. `package.json` keeps `0.0.0-development`: do not bump it by hand,
   and do not add a credential that can push to `main`. Never put a token or key in a file.

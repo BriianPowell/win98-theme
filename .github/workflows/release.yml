@@ -3,7 +3,7 @@
 #
 # The git tag is the version. Nothing is committed to main: the `version` job works the next
 # version out from the latest vX.Y.Z tag, and the `release` job stamps it into package.json inside
-# the job only, reruns the checks, publishes to npm when the NPM_TOKEN secret exists, and creates
+# the job only, reruns the checks, publishes to npm (trusted publishing, no token), and creates
 # the GitHub release (and its tag) on the commit it built, with notes generated from the merged
 # pull requests (grouped by label, .github/release.yml), the package tarball and dist/win98.css.
 # package.json in the repository keeps the placeholder version 0.0.0-development.
@@ -106,24 +106,19 @@ jobs:
       - name: Pack
         run: npm pack --pack-destination "$RUNNER_TEMP"
 
-      # Publishes to npm when the NPM_TOKEN secret exists (Settings > Secrets and variables >
-      # Actions); without it this step is skipped and the release is GitHub-only. A version that is
-      # already on npm is skipped too, so a rerun after a failed release does not fail here.
-      # --provenance signs the package with this workflow's identity (needs id-token: write).
+      # Publishes to npm with trusted publishing: npm accepts this workflow's GitHub identity (OIDC,
+      # needs id-token: write), so there is no token to store or rotate. The trust is set up on
+      # npmjs.com (package > Settings > Trusted Publisher: BriianPowell/win98-theme, workflow
+      # release.yml; the filename must match exactly). Provenance is added automatically. A version
+      # that is already on npm is skipped, so a rerun after a failed release does not fail here.
       - name: Publish to npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "NPM_TOKEN is not set; skipping npm publish."
-            exit 0
-          fi
           name="$(node -p "require('./package.json').name")"
           if npm view "$name@$VERSION" version >/dev/null 2>&1; then
             echo "$name@$VERSION is already on npm; skipping."
             exit 0
           fi
-          npm publish --access public --provenance
+          npm publish --access public
 
       # Creates the tag too, on the commit this run built.
       - name: Create the release
