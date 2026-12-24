@@ -16,6 +16,7 @@
  *                                .win98-client
  *                              > .win98-statusbar > .win98-statusbar-pane
  *   Tabs        .win98-tabs > .win98-tabs-list > .win98-tab (+ -active) > .win98-tab-link
+ *   Desktop     .win98-desktop (the teal background; fill the viewport or a container with it)
  *   Taskbar     .win98-taskbar > .win98-taskbar-button (+ -pressed), .win98-taskbar-separator,
  *                                .win98-taskbar-tray
  */
@@ -317,8 +318,16 @@
   /* ---- Taskbar -------------------------------------------------------------------------- */
   /* Position it (fixed to the bottom, say) and give it a height in the app. */
 
+  /* The desktop behind the windows. --desktop-bg is teal in light and near-black in dark; a site
+     with a wallpaper layers its image over this colour. */
+  .win98-desktop {
+    background: var(--desktop-bg);
+  }
+
   .win98-taskbar {
     display: flex;
+    box-sizing: border-box;
+    height: var(--taskbar-height);
     align-items: center;
     gap: 4px;
     padding: 3px 4px;

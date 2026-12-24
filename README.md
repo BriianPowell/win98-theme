@@ -35,7 +35,7 @@ Or copy `dist/win98.css` into your project. It is one file of about 40 KB, with 
 | `elements.css` | the element styles (needs the tokens) |
 | `scrollbar.css` | an opt-in `.win95Scrollbar` class for scrollable areas |
 | `classes.css` | opt-in classes (`.win98-button`, `.win98-raised`, `.win98-inset`, `.win98-inset-chrome`, `.win98-sr-only`): the bevels by class, for an app that does not load `elements.css` |
-| `window.css` | opt-in window chrome (`.win98-window`, `.win98-titlebar`, `.win98-toolbar`, `.win98-tabs`, `.win98-statusbar`, `.win98-taskbar`, ...): the frame, title bar, toolbar, tabs, status bar and taskbar as classes. Load it after `classes.css`; it ships no icons or behaviour |
+| `window.css` | opt-in window chrome (`.win98-window`, `.win98-titlebar`, `.win98-toolbar`, `.win98-tabs`, `.win98-statusbar`, `.win98-desktop`, `.win98-taskbar`, ...): the frame, title bar, toolbar, tabs, status bar and taskbar as classes. Load it after `classes.css`; it ships no icons or behaviour |
 
 ## How it behaves
 

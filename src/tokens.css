@@ -26,6 +26,11 @@
     --chrome-title-inactive: #b5b5b5;
     --chrome-face-pressed: #b8b8b8;
 
+    /* The desktop behind the windows, and the taskbar's height (also where a window or menu that
+       sits above the taskbar stops: bottom: var(--taskbar-height)) */
+    --desktop-bg: #008080;
+    --taskbar-height: 38px;
+
     /* Page content */
     --content-face: #c0c0c0;
     --content-panel: #ffffff;
@@ -69,10 +74,12 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
       --content-panel: #bdbab2;
+      --desktop-bg: #06191f;
     }
   }
 
   :root[data-theme='dark'] {
     --content-panel: #bdbab2;
+    --desktop-bg: #06191f;
   }
 }

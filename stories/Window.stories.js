@@ -54,7 +54,7 @@ export const InactiveWindow = {
 
 export const Taskbar = {
   render: () => `
-    <div class="win98-taskbar" style="height: 2.4rem">
+    <div class="win98-taskbar">
       <button type="button" class="win98-button win98-taskbar-button" style="padding: 4px 15px 4px 7px; width: 92px">Start</button>
       <div class="win98-taskbar-separator" aria-hidden="true"></div>
       <div style="flex: 1; display: flex; gap: 4px; min-width: 0">
@@ -65,4 +65,17 @@ export const Taskbar = {
     </div>
     <p>The active window's button is held down with the checkered face (<code>.win98-button-pressed</code>
       plus <code>.win98-taskbar-button-pressed</code>).</p>`,
+};
+
+export const Desktop = {
+  render: () => `
+    <div class="win98-desktop" style="height: 9rem; display: flex; flex-direction: column; justify-content: flex-end">
+      <div class="win98-taskbar">
+        <button type="button" class="win98-button win98-taskbar-button" style="padding: 4px 15px 4px 7px; width: 92px">Start</button>
+        <div class="win98-taskbar-separator" aria-hidden="true"></div>
+        <div style="flex: 1"></div>
+        <div class="win98-taskbar-tray"><time>11:46 AM</time></div>
+      </div>
+    </div>
+    <p><code>.win98-desktop</code> paints <code>--desktop-bg</code>; the taskbar's height is <code>--taskbar-height</code>.</p>`,
 };
