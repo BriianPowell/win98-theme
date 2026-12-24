@@ -631,13 +631,11 @@
   fieldset {
     min-width: 0;
     padding: var(--space-sm) var(--space-md) var(--space-md);
-    border: 1px solid var(--chrome-shadow);
-    box-shadow:
-      1px 1px 0 var(--chrome-highlight),
-      inset 1px 1px 0 var(--chrome-highlight);
+    /* A real border leaves a gap for the legend; a box shadow runs behind the text. */
+    border: 2px groove var(--chrome-highlight);
   }
 
-  legend {
+  fieldset > legend {
     padding: 0 0.25rem;
   }
 
@@ -743,6 +741,51 @@
 
   dialog > :not(header) {
     margin: var(--space-md);
+  }
+
+  /* The opt-in color-picker.js dialog uses the same chrome as other dialogs. */
+  .win98-color-picker form {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .win98-color-picker-palette {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-xs);
+  }
+
+  .win98-color-picker-palette button {
+    min-width: 0;
+    padding: 3px;
+  }
+
+  .win98-color-picker-palette button[aria-pressed='true'] {
+    border-color: var(--chrome-dark);
+    box-shadow: inset 0 0 0 1px var(--chrome-highlight);
+  }
+
+  .win98-color-picker-palette button:focus-visible {
+    outline-offset: 0;
+  }
+
+  .win98-color-picker-palette button > span {
+    display: block;
+    height: 1rem;
+    border: 1px solid var(--chrome-dark);
+    forced-color-adjust: none;
+  }
+
+  .win98-color-picker-hex,
+  .win98-color-picker-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .win98-color-picker-actions {
+    justify-content: flex-end;
   }
 
   /* ---- Windows High Contrast / forced colors -------------------------------------------------- */

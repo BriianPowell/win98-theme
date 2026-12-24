@@ -6,6 +6,7 @@ import '../src/classes.css';
 import '../src/window.css';
 import '../src/widgets.css';
 import '../src/dropdown.js';
+import '../src/color-picker.js';
 
 /** @type {import('@storybook/html-vite').Preview} */
 export default {

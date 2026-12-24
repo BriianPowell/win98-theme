@@ -76,8 +76,6 @@ export const Sliders = {
     <div class="demo-column" style="max-width: 24rem">
       <label for="r1">Range</label>
       <input id="r1" type="range" min="0" max="100" value="40">
-      <label for="c1">Colour</label>
-      <input id="c1" type="color" value="#000080">
     </div>`,
 };
 
@@ -91,13 +89,14 @@ export const Fieldset = {
         <label for="fs1">Name</label><input id="fs1" type="text" value="Brian">
         <button type="button">Browse...</button>
       </div>
+      <p><label>Group <select><optgroup label="Colours"><option>Teal</option><option>Navy</option></optgroup>
+        <optgroup label="Greys"><option>Silver</option></optgroup></select></label></p>
     </fieldset>`,
 };
 
 export const ColourPicker = {
   render: () => `
+    <p>Open the swatch to choose a basic colour or enter a six-digit hex value.</p>
     <p><label>Background <input type="color" value="#008080"></label>
-      <label>Disabled <input type="color" value="#808080" disabled></label></p>
-    <p><label>Group <select><optgroup label="Colours"><option>Teal</option><option>Navy</option></optgroup>
-      <optgroup label="Greys"><option>Silver</option></optgroup></select></label></p>`,
+      <label>Disabled <input type="color" value="#808080" disabled></label></p>`,
 };

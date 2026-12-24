@@ -3,7 +3,7 @@
 Windows 98 styles for bare HTML elements. Add the stylesheet and a plain `<button>`, `<input>`,
 `<table>` or `<dialog>` looks like it came from 1998. No classes.
 
-Live demo (every element and state, with a Light/Dark switch): https://briianpowell.github.io/win98-theme/
+Live demo (every element and state, with a Light/Dark switch): <https://briianpowell.github.io/win98-theme/>
 
 It styles elements only. There is no font, wallpaper or image in the package: bring your own
 `@font-face` for `'Windows 95'` (a Windows 95 pixel font; Tahoma and other system fonts are the
@@ -37,6 +37,7 @@ Or copy `dist/win98.css` into your project. It is one file of about 55 KB, with 
 | `classes.css` | opt-in classes (`.win98-button`, `.win98-raised`, `.win98-inset`, `.win98-inset-chrome`, `.win98-sr-only`): the bevels by class, for an app that does not load `elements.css` |
 | `window.css` | opt-in window chrome (`.win98-window`, `.win98-titlebar`, `.win98-toolbar`, `.win98-tabs`, `.win98-statusbar`, `.win98-desktop`, `.win98-taskbar`, ...): the frame, title bar, toolbar, tabs, status bar and taskbar as classes. Load it after `classes.css`; it ships no icons or behaviour |
 | `widgets.css` | opt-in menus (`.win98-menubar`, `.win98-menu`), tree view (`.win98-tree`), list view (`.win98-listview`), tooltip and message box layout. States are drawn from ARIA attributes (`aria-expanded`, `aria-checked`, `aria-selected`, `aria-disabled`). Load it after `classes.css`; opening, positioning and keyboard handling are the app's |
+| `win98-classes.css` | `tokens.css` plus every opt-in file (`scrollbar`, `classes`, `window`, `widgets`) in one file, with nothing that restyles bare elements. For an app with its own markup that wants the classes and tokens without `elements.css` (about 34 KB) |
 
 ## How it behaves
 
@@ -99,6 +100,20 @@ import '@briianpowell/win98-theme/dropdown.js';
 It does nothing where CSS already handles the list. Elsewhere it shows a Windows 98 list in place of
 the system one, and choosing a row fires `input` and `change` on the select as usual. Multi-selects
 and list boxes are untouched.
+
+## Color picker
+
+CSS styles the closed `<input type="color">` swatch, but cannot restyle the native picker. To open a
+Win98 dialog with a basic palette and a six-digit hex field instead, import the optional script along
+with the theme CSS:
+
+```js
+import '@briianpowell/win98-theme/color-picker.js';
+```
+
+OK updates the original input and fires `input` and `change` if its value changed. Cancel and Escape
+leave it alone. Without JavaScript, in browsers without modal dialogs, and for alpha or Display P3
+inputs, the picker stays native.
 
 ## Develop
 

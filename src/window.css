@@ -386,6 +386,7 @@
   /* The notification area (clock and tray icons). */
   .win98-taskbar-tray {
     display: flex;
+    box-sizing: border-box;
     align-items: center;
     gap: 6px;
     flex-shrink: 0;

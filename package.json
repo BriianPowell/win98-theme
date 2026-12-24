@@ -25,12 +25,16 @@
     "./classes.css": "./dist/classes.css",
     "./window.css": "./dist/window.css",
     "./widgets.css": "./dist/widgets.css",
-    "./dropdown.js": "./dist/dropdown.js"
+    "./win98-classes.css": "./dist/win98-classes.css",
+    "./dropdown.js": "./dist/dropdown.js",
+    "./color-picker.js": "./dist/color-picker.js"
   },
   "style": "dist/win98.css",
   "sideEffects": [
     "*.css",
-    "./dist/dropdown.js"
+    "./dist/dropdown.js",
+    "./dist/color-picker.js",
+    "./src/color-picker.js"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
