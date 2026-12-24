@@ -96,7 +96,7 @@ export const Fieldset = {
 
 export const ColourPicker = {
   render: () => `
-    <p>Open the swatch to choose a basic colour or enter a six-digit hex value.</p>
+    <p class="demo-description">Pick a basic colour, enter a hex value, or open Define Custom Colors to fine-tune it.</p>
     <p><label>Background <input type="color" value="#008080"></label>
       <label>Disabled <input type="color" value="#808080" disabled></label></p>`,
 };

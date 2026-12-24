@@ -10,6 +10,13 @@
   font-display: block;
 }
 
+/* Explanatory copy around a demo, not text inside the component being shown. */
+.demo-description {
+  margin: 0;
+  padding-block: 1rem;
+  line-height: 1.5;
+}
+
 .demo-row {
   display: flex;
   flex-wrap: wrap;

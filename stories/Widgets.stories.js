@@ -13,7 +13,7 @@ export const MenuBar = {
         <li role="none"><button type="button" class="win98-menubar-item" role="menuitem" aria-disabled="true">Help</button></li>
       </ul>
     </div>
-    <p>Items are flat until hovered (raised) and sunken while their menu is open
+    <p class="demo-description">Items are flat until hovered (raised) and sunken while their menu is open
       (<code>aria-expanded="true"</code>, here Edit).</p>`,
 };
 
@@ -34,7 +34,7 @@ export const Menu = {
       <li class="win98-menu-separator" role="separator"></li>
       <li role="none"><div class="win98-menu-item" role="menuitem" aria-haspopup="menu">Send to</div></li>
     </ul>
-    <p>The highlighted row (Cut) is <code>data-active</code>; the check mark, bullet and arrow follow the
+    <p class="demo-description">The highlighted row (Cut) is <code>data-active</code>; the check mark, bullet and arrow follow the
       text colour, so they turn white on the navy row.</p>`,
 };
 
@@ -56,7 +56,7 @@ export const TreeView = {
         </ul>
       </li>
     </ul>
-    <p><code>aria-expanded</code> draws the +/- box and hides a collapsed group;
+    <p class="demo-description"><code>aria-expanded</code> draws the +/- box and hides a collapsed group;
       <code>aria-selected="true"</code> draws the highlight (Windows).</p>`,
 };
 
@@ -73,14 +73,14 @@ export const ListView = {
         </tbody>
       </table>
     </div>
-    <p>Rows are chosen with <code>aria-selected="true"</code>; hovering does not highlight them.</p>`,
+    <p class="demo-description">Rows are chosen with <code>aria-selected="true"</code>; hovering does not highlight them.</p>`,
 };
 
 export const Tooltip = {
   render: () => `
     <p><button type="button" aria-describedby="tip">Save</button></p>
     <div class="win98-tooltip" role="tooltip" id="tip" style="display: inline-block">Save the document (Ctrl+S)</div>
-    <p>The app positions it; it stays pale yellow in the dark scheme.</p>`,
+    <p class="demo-description">The app positions it; it stays pale yellow in the dark scheme.</p>`,
 };
 
 export const MessageBox = {
@@ -97,5 +97,5 @@ export const MessageBox = {
         </div>
       </div>
     </dialog>
-    <p>The icon slot takes the app's own picture or a glyph.</p>`,
+    <p class="demo-description">The icon slot takes the app's own picture or a glyph.</p>`,
 };

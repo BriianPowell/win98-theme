@@ -10,7 +10,7 @@ export const Buttons = {
       <button type="button" class="win98-button win98-button-pressed" style="padding: 0.25rem 1rem">Pressed</button>
       <a href="#" class="win98-button" style="padding: 0.25rem 1rem; display: inline-block; text-decoration: none">A link</a>
     </div>
-    <p><code>.win98-button</code> draws the look only (no size or padding). Hover lightens it,
+    <p class="demo-description"><code>.win98-button</code> draws the look only (no size or padding). Hover lightens it,
       pressing inverts the bevel, and <code>.win98-button-pressed</code> or
       <code>aria-pressed="true"</code> holds it down.</p>`,
 };
@@ -30,6 +30,6 @@ export const ScreenReaderOnly = {
     <button type="button" class="win98-button" style="padding: 0.25rem 1rem">
       <span aria-hidden="true">X</span><span class="win98-sr-only">Close window</span>
     </button>
-    <p><code>.win98-sr-only</code> hides the "Close window" text visually; a screen reader still
+    <p class="demo-description"><code>.win98-sr-only</code> hides the "Close window" text visually; a screen reader still
       reads it.</p>`,
 };

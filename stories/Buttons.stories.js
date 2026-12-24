@@ -8,7 +8,7 @@ export const Default = {
       <button type="button" disabled>Disabled</button>
       <button type="button" aria-pressed="true">Pressed</button>
     </div>
-    <p>Hover lightens the face, pressing inverts the bevel, and tabbing to a button draws the dotted
+    <p class="demo-description">Hover lightens the face, pressing inverts the bevel, and tabbing to a button draws the dotted
       focus rectangle inside it.</p>`,
 };
 
@@ -20,7 +20,7 @@ export const DefaultButton = {
       <button type="reset">Reset</button>
       <button type="button">Cancel</button>
     </form>
-    <p>A <code>type="submit"</code> button gets the extra black outline, as the default button in a
+    <p class="demo-description">A <code>type="submit"</code> button gets the extra black outline, as the default button in a
       Windows dialog does.</p>`,
 };
 

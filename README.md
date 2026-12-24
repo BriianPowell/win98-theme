@@ -111,6 +111,10 @@ with the theme CSS:
 import '@briianpowell/win98-theme/color-picker.js';
 ```
 
+**Define Custom Colors »** expands the dialog to show a hue/saturation spectrum, a lightness strip, and
+a preview. Drag in either color area or use the labeled sliders with the keyboard. The hex field
+stays in sync with all three controls.
+
 OK updates the original input and fires `input` and `change` if its value changed. Cancel and Escape
 leave it alone. Without JavaScript, in browsers without modal dialogs, and for alpha or Display P3
 inputs, the picker stays native.
