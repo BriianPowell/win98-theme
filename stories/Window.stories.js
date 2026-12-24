@@ -42,14 +42,14 @@ const windowMarkup = (inactive = false) => `
 
 export const Window = {
   render: () => `${windowMarkup()}
-    <p><code>.win98-window</code> is the raised frame; position and size it yourself. Dragging,
+    <p class="demo-description"><code>.win98-window</code> is the raised frame; position and size it yourself. Dragging,
       resizing and the glyphs inside the buttons are the app's.</p>`,
 };
 
 export const InactiveWindow = {
   name: 'Inactive window',
   render: () => `${windowMarkup(true)}
-    <p><code>.win98-titlebar-inactive</code> is the title bar of a window without focus.</p>`,
+    <p class="demo-description"><code>.win98-titlebar-inactive</code> is the title bar of a window without focus.</p>`,
 };
 
 // Demo-only pixel glyphs. Consumers supply their own taskbar icons.
@@ -107,7 +107,7 @@ export const Taskbar = {
     <fieldset style="margin: 0">
       <legend style="font-size: 1.125rem; line-height: 1.3; text-shadow: var(--bold-shadow)">Taskbar</legend>
       ${taskbarMarkup(active)}
-      <p style="margin: 0.75rem 0 0; line-height: 1.5">
+      <p class="demo-description">
         The active window's button uses <code>.win98-button-pressed</code>
         with <code>.win98-taskbar-button-pressed</code> for the checkered face.
       </p>

@@ -749,6 +749,23 @@
     gap: var(--space-md);
   }
 
+  .win98-color-picker-panels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--space-md);
+  }
+
+  .win98-color-picker-quick,
+  .win98-color-picker-custom:not([hidden]) {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .win98-color-picker-quick > button {
+    white-space: normal;
+  }
+
   .win98-color-picker-palette {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -777,6 +794,7 @@
   }
 
   .win98-color-picker-hex,
+  .win98-color-picker-preview,
   .win98-color-picker-actions {
     display: flex;
     flex-wrap: wrap;
@@ -786,6 +804,67 @@
 
   .win98-color-picker-actions {
     justify-content: flex-end;
+  }
+
+  .win98-color-picker-surfaces {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+    gap: var(--space-sm);
+  }
+
+  .win98-color-picker-spectrum,
+  .win98-color-picker-lightness {
+    position: relative;
+    height: 7rem;
+    outline: 1px solid var(--chrome-dark);
+    cursor: crosshair;
+    touch-action: none;
+    forced-color-adjust: none;
+  }
+
+  .win98-color-picker-spectrum > span,
+  .win98-color-picker-lightness > span {
+    position: absolute;
+    border: 1px solid var(--chrome-dark);
+    box-shadow: 0 0 0 1px var(--chrome-highlight);
+    pointer-events: none;
+  }
+
+  .win98-color-picker-spectrum > span {
+    width: 7px;
+    height: 7px;
+    top: var(--spectrum-y);
+    left: var(--spectrum-x);
+    transform: translate(-50%, -50%);
+  }
+
+  .win98-color-picker-lightness > span {
+    height: 2px;
+    top: var(--lightness-y);
+    inset-inline: -2px;
+    transform: translateY(-50%);
+  }
+
+  .win98-color-picker-controls {
+    display: grid;
+    grid-template-columns: auto minmax(5rem, 1fr);
+    align-items: center;
+    column-gap: var(--space-sm);
+  }
+
+  .win98-color-picker-controls > label {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: span 2;
+    align-items: center;
+  }
+
+  .win98-color-picker-preview > span {
+    width: 3.5rem;
+    height: 1.25rem;
+    border: 2px solid;
+    border-color: var(--bevel-sunken-border);
+    forced-color-adjust: none;
   }
 
   /* ---- Windows High Contrast / forced colors -------------------------------------------------- */

@@ -11,7 +11,7 @@ export const Table = {
         <tr><td>win.ini</td><td>2 KB</td><td>06/25/1998</td></tr>
       </tbody>
     </table>
-    <p>Rows highlight navy under the pointer.</p>`,
+    <p class="demo-description">Rows highlight navy under the pointer.</p>`,
 };
 
 export const Details = {
