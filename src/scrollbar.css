@@ -76,8 +76,7 @@
 .win95Scrollbar::-webkit-scrollbar-thumb {
   background: var(--chrome-face);
   border: 2px solid;
-  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-    var(--chrome-highlight);
+  border-color: var(--bevel-raised-border);
   box-shadow:
     inset -1px -1px 0 var(--chrome-shadow),
     inset 1px 1px 0 #dfdfdf;
@@ -101,8 +100,7 @@
   background-position: center;
   background-size: 9px 9px;
   border: 2px solid;
-  border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-    var(--chrome-highlight);
+  border-color: var(--bevel-raised-border);
   box-shadow:
     inset -1px -1px 0 var(--chrome-shadow),
     inset 1px 1px 0 #dfdfdf;

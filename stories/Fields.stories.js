@@ -93,3 +93,11 @@ export const Fieldset = {
       </div>
     </fieldset>`,
 };
+
+export const ColourPicker = {
+  render: () => `
+    <p><label>Background <input type="color" value="#008080"></label>
+      <label>Disabled <input type="color" value="#808080" disabled></label></p>
+    <p><label>Group <select><optgroup label="Colours"><option>Teal</option><option>Navy</option></optgroup>
+      <optgroup label="Greys"><option>Silver</option></optgroup></select></label></p>`,
+};

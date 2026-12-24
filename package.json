@@ -24,6 +24,7 @@
     "./scrollbar.css": "./dist/scrollbar.css",
     "./classes.css": "./dist/classes.css",
     "./window.css": "./dist/window.css",
+    "./widgets.css": "./dist/widgets.css",
     "./dropdown.js": "./dist/dropdown.js"
   },
   "style": "dist/win98.css",

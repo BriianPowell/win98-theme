@@ -31,8 +31,7 @@
     overflow: hidden;
     background: var(--chrome-face);
     border: 2px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
     box-shadow: 1px 1px 0 var(--chrome-dark);
   }
 
@@ -154,8 +153,7 @@
     padding: 4px 4px 2px;
     background: var(--chrome-face);
     border: 1px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
   }
 
   /* The sunken area where the content scrolls. */
@@ -167,8 +165,7 @@
     overflow: hidden;
     background: var(--content-panel);
     border: 1px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
+    border-color: var(--bevel-sunken-border);
   }
 
   /* ---- Tabs ----------------------------------------------------------------------------- */
@@ -306,8 +303,7 @@
     color: var(--content-text);
     background: var(--chrome-face);
     border: 1px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
+    border-color: var(--bevel-sunken-border);
     font-family: var(--font-win95);
     font-size: 0.75rem;
     line-height: 1.2;
@@ -397,8 +393,7 @@
     padding: 3px 11px 3px 9px;
     background: var(--chrome-face);
     border: 1px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
+    border-color: var(--bevel-sunken-border);
   }
 
   /* ---- High contrast / forced colors ------------------------------------------------------ */

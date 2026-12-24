@@ -150,25 +150,22 @@
     overflow: auto;
     background: var(--content-field);
     border: 2px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
-    box-shadow: inset 1px 1px 0 var(--chrome-dark);
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-sunken-shadow);
   }
 
   kbd {
     padding: 0 0.375rem;
     background: var(--chrome-face);
     border: 2px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
     box-shadow: inset -1px -1px 0 var(--chrome-shadow);
   }
 
   iframe {
     background: var(--content-field);
     border: 2px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
+    border-color: var(--bevel-sunken-border);
   }
 
   /* ---- Buttons ------------------------------------------------------------------------- */
@@ -183,11 +180,8 @@
     appearance: none;
     background: var(--chrome-face);
     border: 2px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
-    box-shadow:
-      inset -1px -1px 0 var(--chrome-shadow),
-      inset 1px 1px 0 var(--chrome-inner);
+    border-color: var(--bevel-raised-border);
+    box-shadow: var(--bevel-raised-shadow);
     color: var(--content-text);
     cursor: default;
     font: inherit;
@@ -219,11 +213,8 @@
   input:is([type='button'], [type='submit'], [type='reset']):active:not(:disabled),
   button[aria-pressed='true'],
   ::file-selector-button:active {
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
-    box-shadow:
-      inset 1px 1px 0 var(--chrome-dark),
-      inset -1px -1px 0 var(--chrome-inner);
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-pressed-shadow);
     padding: calc(0.25rem + 1px) calc(1rem - 1px) calc(0.25rem - 1px) calc(1rem + 1px);
   }
 
@@ -274,9 +265,8 @@
     padding: 0.25rem 0.375rem;
     background: var(--content-field);
     border: 2px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
-    box-shadow: inset 1px 1px 0 var(--chrome-dark);
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-sunken-shadow);
     border-radius: 0;
     color: var(--content-text);
     font: inherit;
@@ -284,6 +274,45 @@
 
   textarea {
     resize: vertical;
+  }
+
+  /* The colour picker: a sunken well holding the swatch. */
+  input[type='color'] {
+    box-sizing: border-box;
+    width: 3.5rem;
+    height: 1.75rem;
+    padding: 2px;
+    appearance: none;
+    background: var(--content-field);
+    border: 2px solid;
+    border-color: var(--bevel-sunken-border);
+    border-radius: 0;
+    box-shadow: var(--bevel-sunken-shadow);
+    cursor: default;
+  }
+
+  input[type='color']::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  input[type='color']::-webkit-color-swatch {
+    border: 1px solid var(--chrome-dark);
+    border-radius: 0;
+  }
+
+  input[type='color']::-moz-color-swatch {
+    border: 1px solid var(--chrome-dark);
+    border-radius: 0;
+  }
+
+  input[type='color']:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  optgroup {
+    font-style: normal;
+    font-weight: var(--font-weight-bold);
   }
 
   /* The caret and the field's own edge are the only focus cue, as on Windows 98. */
@@ -355,8 +384,7 @@
       padding: 2px;
       background: var(--content-field);
       border: 2px solid;
-      border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-        var(--chrome-highlight);
+      border-color: var(--bevel-raised-border);
       border-radius: 0;
       box-shadow: inset -1px -1px 0 var(--chrome-shadow), inset 1px 1px 0 var(--chrome-face);
       color: var(--content-text);
@@ -403,8 +431,7 @@
     padding: 2px;
     background: var(--content-field);
     border: 2px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
     box-shadow:
       inset -1px -1px 0 var(--chrome-shadow),
       inset 1px 1px 0 var(--chrome-face);
@@ -451,9 +478,8 @@
     appearance: none;
     background: var(--content-field);
     border: 2px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
-    box-shadow: inset 1px 1px 0 var(--chrome-dark);
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-sunken-shadow);
     cursor: default;
   }
 
@@ -528,16 +554,14 @@
     height: 4px;
     background: var(--chrome-face);
     border: 2px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
+    border-color: var(--bevel-sunken-border);
   }
 
   input[type='range']::-moz-range-track {
     height: 0;
     background: var(--chrome-face);
     border: 2px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
+    border-color: var(--bevel-sunken-border);
   }
 
   input[type='range']::-webkit-slider-thumb {
@@ -547,8 +571,7 @@
     appearance: none;
     background: var(--chrome-face);
     border: 1px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
     border-radius: 0;
     box-shadow: inset -1px -1px 0 var(--chrome-shadow);
   }
@@ -559,8 +582,7 @@
     height: 21px;
     background: var(--chrome-face);
     border: 1px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
     border-radius: 0;
     box-shadow: inset -1px -1px 0 var(--chrome-shadow);
   }
@@ -574,8 +596,7 @@
     appearance: none;
     background: var(--chrome-face);
     border: 2px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
+    border-color: var(--bevel-sunken-border);
     vertical-align: middle;
   }
 
@@ -625,9 +646,8 @@
     border-spacing: 0;
     background: var(--content-field);
     border: 2px solid;
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
-    box-shadow: inset 1px 1px 0 var(--chrome-dark);
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-sunken-shadow);
   }
 
   caption {
@@ -645,8 +665,7 @@
   th {
     background: var(--chrome-face);
     border: 2px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
     box-shadow: inset -1px -1px 0 var(--chrome-shadow);
   }
 
@@ -694,8 +713,7 @@
     padding: 2px;
     background: var(--chrome-face);
     border: 2px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
     box-shadow: 1px 1px 0 var(--chrome-dark);
     color: var(--content-text);
   }

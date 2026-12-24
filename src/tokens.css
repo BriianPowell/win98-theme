@@ -23,6 +23,20 @@
     --chrome-title-inactive: #b5b5b5;
     --chrome-face-pressed: #b8b8b8;
 
+    /* The bevels as values, for CSS that cannot use the .win98-* classes (a framework's own markup):
+       on a 2px solid border, set border-color to a -border value and box-shadow to a -shadow value.
+       A pressed box takes --bevel-sunken-border with --bevel-pressed-shadow. They are computed here
+       on :root, so override the --chrome-* colours there too, not on a descendant. */
+    --bevel-raised-border: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
+      var(--chrome-highlight);
+    --bevel-raised-shadow:
+      inset -1px -1px 0 var(--chrome-shadow), inset 1px 1px 0 var(--chrome-inner);
+    --bevel-sunken-border: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
+      var(--chrome-shadow);
+    --bevel-sunken-shadow: inset 1px 1px 0 var(--chrome-dark);
+    --bevel-pressed-shadow:
+      inset 1px 1px 0 var(--chrome-dark), inset -1px -1px 0 var(--chrome-inner);
+
     /* The desktop behind the windows, and the taskbar's height (also where a window or menu that
        sits above the taskbar stops: bottom: var(--taskbar-height)) */
     --desktop-bg: #008080;
@@ -41,6 +55,10 @@
     --content-link-hover: #0000ee;
     --content-selection: #000080;
     --content-selection-text: #ffffff;
+
+    /* Tooltips stay pale yellow in both colour schemes, as on Windows. */
+    --tooltip-bg: #ffffe1;
+    --tooltip-text: #000000;
 
     /* Status colours, used by alerts, invalid fields and meters */
     --status-danger: #c9190b;

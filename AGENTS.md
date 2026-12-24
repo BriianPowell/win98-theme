@@ -20,6 +20,9 @@ Run these and fix failures before reporting a task done. Report which ones you r
 ## Layout
 
 - `src/tokens.css`: colours, font stack, sizes.
+- `src/tokens.css` also exports the three bevel recipes as `--bevel-*` values; every file uses them
+  instead of repeating the border and shadow lists, and non-package markup (Keycloak's PatternFly
+  adapter) uses them directly. Changing one changes every consumer.
 - `src/elements.css`: the element styles, all inside `@layer win98`.
 - `src/scrollbar.css`: opt-in `.win95Scrollbar` class.
 - `src/classes.css`: opt-in `.win98-button`, `.win98-raised`, `.win98-inset`, `.win98-inset-chrome`
@@ -27,6 +30,10 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - `src/window.css`: opt-in window chrome classes (`.win98-window`, `.win98-titlebar`, `.win98-toolbar`,
   `.win98-tabs`, `.win98-statusbar`, `.win98-taskbar`, ...), used with `classes.css`. Look only: the app
   positions the window and supplies icons and behaviour.
+- `src/widgets.css`: opt-in menus, tree view, list view, tooltip and message box layout, styled from the
+  ARIA attributes (`aria-expanded`, `aria-checked`, `aria-selected`, `aria-disabled`). Look only. The check
+  marks and arrows are masks filled with `currentColor` and need `forced-color-adjust: none` in the
+  forced-colors block, or they vanish in High Contrast.
 - `src/dropdown.js`: optional, no dependencies. Draws the open list (`.win98-listbox`, styled in
   `elements.css`) in browsers without customizable selects (Firefox, Safari); a no-op in Chrome and
   Edge. Storybook imports it. Changing it means testing in Firefox as well as Chrome.

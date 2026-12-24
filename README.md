@@ -26,7 +26,7 @@ npm install @briianpowell/win98-theme
 @import '@briianpowell/win98-theme/win98.css';
 ```
 
-Or copy `dist/win98.css` into your project. It is one file of about 40 KB, with no dependencies.
+Or copy `dist/win98.css` into your project. It is one file of about 55 KB, with no dependencies.
 
 | File | What it is |
 | --- | --- |
@@ -36,6 +36,7 @@ Or copy `dist/win98.css` into your project. It is one file of about 40 KB, with 
 | `scrollbar.css` | an opt-in `.win95Scrollbar` class for scrollable areas |
 | `classes.css` | opt-in classes (`.win98-button`, `.win98-raised`, `.win98-inset`, `.win98-inset-chrome`, `.win98-sr-only`): the bevels by class, for an app that does not load `elements.css` |
 | `window.css` | opt-in window chrome (`.win98-window`, `.win98-titlebar`, `.win98-toolbar`, `.win98-tabs`, `.win98-statusbar`, `.win98-desktop`, `.win98-taskbar`, ...): the frame, title bar, toolbar, tabs, status bar and taskbar as classes. Load it after `classes.css`; it ships no icons or behaviour |
+| `widgets.css` | opt-in menus (`.win98-menubar`, `.win98-menu`), tree view (`.win98-tree`), list view (`.win98-listview`), tooltip and message box layout. States are drawn from ARIA attributes (`aria-expanded`, `aria-checked`, `aria-selected`, `aria-disabled`). Load it after `classes.css`; opening, positioning and keyboard handling are the app's |
 
 ## How it behaves
 
@@ -51,6 +52,31 @@ Or copy `dist/win98.css` into your project. It is one file of about 40 KB, with 
   arrow) fall back to their native look, which follows the system colours.
 - **One font weight.** The Windows 95 font has no bold, so bold text is drawn by doubling the glyph.
   With another font, set `--font-weight-bold: 700` and `--bold-shadow: none`.
+
+## Using the look in your own markup
+
+A framework's components (PatternFly, Bootstrap) cannot take the `.win98-*` classes, and the element
+styles do not reach them. `tokens.css` therefore exports the bevels as values:
+
+```css
+.my-button {
+  border: 2px solid;
+  border-color: var(--bevel-raised-border);
+  box-shadow: var(--bevel-raised-shadow);
+}
+.my-button:active {
+  border-color: var(--bevel-sunken-border);
+  box-shadow: var(--bevel-pressed-shadow);
+}
+.my-field {
+  border: 2px solid;
+  border-color: var(--bevel-sunken-border);
+  box-shadow: var(--bevel-sunken-shadow);
+}
+```
+
+The package's own CSS uses the same tokens. They are computed on `:root`, so change the
+`--chrome-*` colours there, not on a descendant.
 
 ## Elements covered
 

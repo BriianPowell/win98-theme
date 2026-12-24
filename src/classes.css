@@ -22,12 +22,9 @@
   .win98-button {
     appearance: none;
     border: 2px solid;
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
     background: var(--chrome-face);
-    box-shadow:
-      inset -1px -1px 0 var(--chrome-shadow),
-      inset 1px 1px 0 var(--chrome-inner);
+    box-shadow: var(--bevel-raised-shadow);
     color: var(--content-text);
     cursor: default;
     outline: none;
@@ -40,11 +37,8 @@
   .win98-button:active:not(:disabled, [aria-disabled='true']),
   .win98-button-pressed,
   .win98-button[aria-pressed='true'] {
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
-    box-shadow:
-      inset 1px 1px 0 var(--chrome-dark),
-      inset -1px -1px 0 var(--chrome-inner);
+    border-color: var(--bevel-sunken-border);
+    box-shadow: var(--bevel-pressed-shadow);
   }
 
   .win98-button:focus-visible {
@@ -67,14 +61,12 @@
 
   .win98-raised {
     background: var(--chrome-face);
-    border-color: var(--chrome-highlight) var(--chrome-dark) var(--chrome-dark)
-      var(--chrome-highlight);
+    border-color: var(--bevel-raised-border);
   }
 
   .win98-inset,
   .win98-inset-chrome {
-    border-color: var(--chrome-shadow) var(--chrome-highlight) var(--chrome-highlight)
-      var(--chrome-shadow);
+    border-color: var(--bevel-sunken-border);
   }
 
   .win98-inset {
