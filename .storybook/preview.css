@@ -1,6 +1,6 @@
 /*
  * The font for the demo pages only. It is not part of the package: an app using the theme brings
- * its own @font-face. This is the Windows 95 UI Kit font, the same file powell.place serves.
+ * its own @font-face. This is the Windows 95 UI Kit font, the same file the author's site serves.
  */
 @font-face {
   font-family: 'Windows 95';

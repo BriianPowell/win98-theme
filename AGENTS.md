@@ -1,8 +1,7 @@
 # win98-theme
 
 A CSS-only package that styles bare HTML elements as Windows 98 (bevelled buttons, sunken fields,
-title-bar dialogs, list-view tables). No classes needed. Consumers: powell-place, the Keycloak login
-theme and the Homepage dashboard in k3s-collective. It ships no font and no images; each app brings
+title-bar dialogs, list-view tables). No classes needed. It ships no font and no images; each app brings
 its own `@font-face` for `'Windows 95'` and its own wallpaper.
 
 ## Verify before you finish
@@ -20,7 +19,7 @@ Run these and fix failures before reporting a task done. Report which ones you r
 
 ## Layout
 
-- `src/tokens.css`: colours, font stack, sizes. Names match powell-place's `src/theme/desktop.css`.
+- `src/tokens.css`: colours, font stack, sizes.
 - `src/elements.css`: the element styles, all inside `@layer win98`.
 - `src/scrollbar.css`: opt-in `.win95Scrollbar` class.
 - `src/classes.css`: opt-in `.win98-button`, `.win98-raised`, `.win98-inset`, `.win98-inset-chrome`

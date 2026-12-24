@@ -12,7 +12,7 @@ const caption = `
 const windowMarkup = (inactive = false) => `
   <div class="win98-window" style="width: 34rem; height: 20rem">
     <div class="win98-titlebar${inactive ? ' win98-titlebar-inactive' : ''}">
-      <span class="win98-titlebar-title">About - Portfolio</span>${caption}
+      <span class="win98-titlebar-title">About - Document</span>${caption}
     </div>
     <div class="win98-toolbar">
       <div class="win98-toolbar-group" role="group" aria-label="Navigation">
@@ -58,7 +58,7 @@ export const Taskbar = {
       <button type="button" class="win98-button win98-taskbar-button" style="padding: 4px 15px 4px 7px; width: 92px">Start</button>
       <div class="win98-taskbar-separator" aria-hidden="true"></div>
       <div style="flex: 1; display: flex; gap: 4px; min-width: 0">
-        <button type="button" class="win98-button win98-button-pressed win98-taskbar-button win98-taskbar-button-pressed" style="padding: 5px 23px 3px 12px; width: 12.5rem" aria-pressed="true">Portfolio</button>
+        <button type="button" class="win98-button win98-button-pressed win98-taskbar-button win98-taskbar-button-pressed" style="padding: 5px 23px 3px 12px; width: 12.5rem" aria-pressed="true">Document</button>
         <button type="button" class="win98-button win98-taskbar-button" style="padding: 4px 24px 4px 11px; width: 12.5rem">Notes</button>
       </div>
       <div class="win98-taskbar-tray"><time>11:46 AM</time></div>

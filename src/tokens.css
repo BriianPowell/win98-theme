@@ -2,9 +2,6 @@
  * Colours and the font stack for the Windows 98 look. No fonts or images ship in this package;
  * the app supplies its own @font-face for 'Windows 95' (or whatever it wants first in the stack).
  *
- * The names match powell-place's src/theme/desktop.css, so the two stay easy to compare:
- * https://github.com/BriianPowell/powell-place
- *
  * Light is the default. Dark follows prefers-color-scheme, and data-theme="light" or
  * data-theme="dark" on <html> forces one (Storybook's toolbar uses it).
  */
@@ -49,9 +46,6 @@
     --status-danger: #c9190b;
     --status-warning: #f0ab00;
     --status-success: #3e8635;
-
-    /* Optional accent, for a variant title bar (the site's violet) */
-    --accent-violet: #6b4c9a;
 
     --font-win95: 'Windows 95', Tahoma, 'MS Sans Serif', 'Segoe UI', Geneva, sans-serif;
     --font-mono: 'Courier New', Courier, monospace;
