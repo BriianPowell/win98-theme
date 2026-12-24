@@ -79,6 +79,18 @@ styles do not reach them. `tokens.css` therefore exports the bevels as values:
 The package's own CSS uses the same tokens. They are computed on `:root`, so change the
 `--chrome-*` colours there, not on a descendant.
 
+For a custom checkbox, use the same 7×7 tick as the package. `--checkbox-tick-image` is available
+in both `tokens.css` and `win98-classes.css`:
+
+```css
+.my-checkbox:checked {
+  background-image: var(--checkbox-tick-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 7px 7px;
+}
+```
+
 ## Elements covered
 
 Headings, paragraphs, links, lists, blockquote, `hr`, `code`, `kbd`, `pre`, `mark`; `button` and
