@@ -32,7 +32,6 @@
   "style": "dist/win98.css",
   "sideEffects": [
     "*.css",
-    "./dist/dropdown.js",
     "./dist/color-picker.js",
     "./src/color-picker.js"
   ],
@@ -41,10 +40,12 @@
     "prepare": "node scripts/build.mjs",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static",
-    "check": "npm run build && npm run build-storybook"
+    "test:package": "node --test scripts/test-package.mjs",
+    "check": "npm run build && npm run test:package && npm run build-storybook"
   },
   "devDependencies": {
     "@storybook/html-vite": "11.0.5",
+    "playwright": "1.66.1",
     "storybook": "11.0.5",
     "vite": "8.4.3"
   }

@@ -12,7 +12,7 @@
 //                  tokens.css and classes.css)
 //   widgets.css    opt-in menus, tree view, list view, tooltip, message box (needs tokens.css and
 //                  classes.css)
-//   dropdown.js    opt-in: the styled open list for browsers without customizable selects
+//   dropdown.js    deprecated no-op for compatibility with existing imports
 //   color-picker.js opt-in: a Win98 palette and hex entry for native color inputs
 //
 // No dependencies, so `npm install` from a git tag (which runs `prepare`) also works anywhere.
@@ -24,7 +24,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
 const parts = ['tokens', 'elements', 'scrollbar', 'classes', 'window', 'widgets'];
 // The opt-in layer: tokens plus every file that changes nothing until an element has a class.
-const optIn = ['tokens', 'scrollbar', 'classes', 'window', 'widgets'];
+const optIn = parts.filter((name) => name !== 'elements');
 const scripts = ['dropdown.js', 'color-picker.js'];
 
 const read = (name) => readFile(join(root, 'src', `${name}.css`), 'utf8');

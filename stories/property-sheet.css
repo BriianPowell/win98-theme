@@ -1,0 +1,88 @@
+.demo-display-properties {
+  /* Match the archived screenshots with the demo font's larger glyph metrics. */
+  --font-size-small: 11px;
+  width: min(100%, 404px);
+}
+
+.demo-display-properties .win98-property-panel {
+  min-block-size: 360px;
+  box-sizing: border-box;
+}
+
+.demo-display-properties fieldset {
+  min-width: 0;
+  margin: 0 0 6px;
+  padding: 4px 8px 8px;
+}
+
+.demo-display-properties select {
+  max-width: 100%;
+}
+
+.demo-display-properties input[type='number'] {
+  width: 3.25rem;
+}
+
+.demo-display-properties label:has(> input:disabled) {
+  color: var(--content-muted);
+  text-shadow: 1px 1px 0 var(--chrome-highlight);
+}
+
+.demo-property-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+
+.demo-display-settings {
+  align-items: stretch;
+}
+
+.demo-display-settings fieldset {
+  flex: 1 1 9rem;
+}
+
+.demo-display-settings input[type='range'] {
+  width: 100%;
+}
+
+.demo-display-settings output {
+  display: block;
+  text-align: center;
+}
+
+/* CSS-only illustration for the story, not part of the theme package. */
+.demo-property-monitor {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 184px);
+  margin: 0 auto 8px;
+}
+
+.demo-property-monitor > :first-child {
+  display: grid;
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  aspect-ratio: 184 / 147;
+  box-shadow: var(--bevel-raised-shadow);
+}
+
+.demo-property-monitor .win98-inset-chrome {
+  background: #008080;
+}
+
+.demo-property-monitor > :last-child {
+  width: 58%;
+  height: 16px;
+  background: linear-gradient(var(--chrome-shadow) 9px, var(--chrome-face) 9px);
+  box-shadow: var(--bevel-raised-shadow);
+}
+
+.demo-property-spectrum {
+  height: 12px;
+  margin-top: 4px;
+  background: linear-gradient(90deg, magenta, blue, cyan, lime, yellow, red, magenta);
+}
