@@ -44,6 +44,10 @@
        sits above the taskbar stops: bottom: var(--taskbar-height)) */
     --desktop-bg: #008080;
     --taskbar-height: 38px;
+    /* For an app that draws a wallpaper on the desktop: put the filter on the picture and the overlay
+       on a layer above it. Both are neutral by day and dim the wallpaper at night. */
+    --desktop-wallpaper-filter: none;
+    --desktop-wallpaper-overlay: transparent;
 
     /* Page content */
     --content-face: #c0c0c0;
@@ -90,11 +94,15 @@
     :root:not([data-theme='light']) {
       --content-panel: #bdbab2;
       --desktop-bg: #06191f;
+      --desktop-wallpaper-filter: brightness(0.48) saturate(0.78);
+      --desktop-wallpaper-overlay: rgba(0, 0, 32, 0.34);
     }
   }
 
   :root[data-theme='dark'] {
     --content-panel: #bdbab2;
     --desktop-bg: #06191f;
+    --desktop-wallpaper-filter: brightness(0.48) saturate(0.78);
+    --desktop-wallpaper-overlay: rgba(0, 0, 32, 0.34);
   }
 }

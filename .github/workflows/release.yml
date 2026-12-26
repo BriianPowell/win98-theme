@@ -93,6 +93,7 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox
 
       # Stamp the version into package.json and the lockfile for this job only (nothing is
       # committed). It goes in before the build because the build puts the version in the banner of

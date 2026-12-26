@@ -24,7 +24,7 @@
     border: 2px solid;
     border-color: var(--bevel-raised-border);
     background: var(--chrome-face);
-    box-shadow: var(--bevel-raised-shadow);
+    box-shadow: var(--bevel-raised-shadow), var(--win98-default-button-ring, 0 0 transparent);
     color: var(--content-text);
     cursor: default;
     outline: none;
@@ -38,7 +38,7 @@
   .win98-button-pressed,
   .win98-button[aria-pressed='true'] {
     border-color: var(--bevel-sunken-border);
-    box-shadow: var(--bevel-pressed-shadow);
+    box-shadow: var(--bevel-pressed-shadow), var(--win98-default-button-ring, 0 0 transparent);
   }
 
   .win98-button:focus-visible {

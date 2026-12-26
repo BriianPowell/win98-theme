@@ -46,6 +46,8 @@ Or copy `dist/win98.css` into your project. It is one file of about 55 KB, with 
   adapter that applies these looks to its classes.
 - **Light and dark.** Light by default; dark follows `prefers-color-scheme`. Set
   `data-theme="light"` or `data-theme="dark"` on `<html>` to force one.
+  The token sheet also sets `color-scheme: light dark` on the root, including in the class-only
+  bundle. Override `color-scheme` on the root if native browser controls should use a specific scheme.
 - **Tokens.** Override any variable on `:root` (`--chrome-title-start`, `--content-link`, ...). A
   violet title bar is two variables.
 - **High contrast.** In Windows High Contrast (forced colors) borders and focus outlines still draw,
@@ -91,6 +93,20 @@ in both `tokens.css` and `win98-classes.css`:
 }
 ```
 
+If your app draws a wallpaper on the desktop, dim it at night with `--desktop-wallpaper-filter` and
+`--desktop-wallpaper-overlay`. Both are neutral by day. Put the filter on the picture and the overlay
+on a layer above it, so the filter does not dim the overlay twice:
+
+```css
+.wallpaper {
+  background: url('wallpaper.webp') center / cover no-repeat;
+  filter: var(--desktop-wallpaper-filter);
+}
+.wallpaper-overlay {
+  background: var(--desktop-wallpaper-overlay);
+}
+```
+
 ## Elements covered
 
 Headings, paragraphs, links, lists, blockquote, `hr`, `code`, `kbd`, `pre`, `mark`; `button` and
@@ -99,25 +115,31 @@ Headings, paragraphs, links, lists, blockquote, `hr`, `code`, `kbd`, `pre`, `mar
 read-only, disabled and invalid states; `fieldset`, `table`, `details`, `progress`, `meter`,
 `dialog` (with a `<header>` title bar) and `iframe`.
 
-## Dropdown lists in Firefox and Safari
+## Property sheets
 
-A `<select>` opens a list the operating system draws, which CSS cannot restyle. Chrome and Edge 135+
-support customizable selects, so the theme styles that list in CSS alone. For Firefox and Safari,
-import the optional script once:
+Add `.win98-property-sheet` to a `.win98-window` and put `.win98-property-body` below its
+title bar. Inside the body, place a `.win98-tabs` tablist, one `.win98-property-panel`
+per tab, and a `.win98-property-actions` row with `.win98-button` buttons. Use a button
+with `.win98-tab-link` and `role="tab"` inside each `.win98-tab` wrapper. Setting
+`aria-selected="true"` joins that tab to the panel border.
 
-```js
-import '@briianpowell/win98-theme/dropdown.js';
-```
+The CSS only draws the layout. Wire up keyboard navigation and `aria-selected`, and
+hide inactive `role="tabpanel"` elements with `hidden`. The
+[Display Properties story](https://briianpowell.github.io/win98-theme/?path=/story/classes-property-sheet--display-properties)
+shows the markup and behavior. Its layout follows
+[Windows 98 Display Properties screenshots](https://guidebookgallery.org/screenshots/win98/).
 
-It does nothing where CSS already handles the list. Elsewhere it shows a Windows 98 list in place of
-the system one, and choosing a row fires `input` and `change` on the select as usual. Multi-selects
-and list boxes are untouched.
+## Dropdown lists
+
+The theme styles the closed select and, in browsers that support `appearance: base-select`, the
+open list. Other browsers use their native picker for the open list. The old `dropdown.js` entry
+and its `install()` export are deprecated no-ops; existing imports are safe to remove.
 
 ## Color picker
 
 CSS styles the closed `<input type="color">` swatch, but cannot restyle the native picker. To open a
 Win98 dialog with a basic palette and a six-digit hex field instead, import the optional script along
-with the theme CSS:
+with `win98.css` (or `tokens.css` and `elements.css`). The class-only bundle does not style the picker:
 
 ```js
 import '@briianpowell/win98-theme/color-picker.js';
@@ -135,8 +157,9 @@ inputs, the picker stays native.
 
 ```sh
 npm install
+npx playwright install chromium firefox
 npm run storybook        # http://localhost:6006
-npm run check            # builds dist/ and the Storybook site (what CI runs)
+npm run check            # builds dist/, tests the installed npm tarball, and builds Storybook
 ```
 
 Stories are plain HTML in `stories/`. The Pages workflow publishes the Storybook from `main`.

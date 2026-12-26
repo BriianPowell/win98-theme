@@ -52,6 +52,21 @@ export const InactiveWindow = {
     <p class="demo-description"><code>.win98-titlebar-inactive</code> is the title bar of a window without focus.</p>`,
 };
 
+export const Scrollbars = {
+  render: () => `
+    <div class="win98-window" style="width: min(100%, 22rem)">
+      <div class="win98-titlebar">Scrollbars</div>
+      <div class="win98-inset win95Scrollbar" role="region" aria-label="Scrollable sample"
+        tabindex="0" style="height: 10rem; overflow: scroll">
+        <div style="width: 28rem; padding: 0.75rem">
+          ${Array.from({ length: 10 }, (_, index) => `<p>Line ${index + 1} of the sample document</p>`).join('')}
+        </div>
+      </div>
+    </div>
+    <p class="demo-description">The scrollbar class styles the arrows, thumb and track where the
+      browser supports them, and uses the browser's standard track and thumb colors elsewhere.</p>`,
+};
+
 // Demo-only pixel glyphs. Consumers supply their own taskbar icons.
 const taskbarIcon = (size, shapes) => `
   <svg aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 16 16"

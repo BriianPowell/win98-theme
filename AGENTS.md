@@ -8,7 +8,8 @@ its own `@font-face` for `'Windows 95'` and its own wallpaper.
 
 Run these and fix failures before reporting a task done. Report which ones you ran.
 
-- `npm run check`: builds `dist/` and the Storybook site. This is what CI runs.
+- `npx playwright install chromium firefox`: one-time browser setup for the regression tests.
+- `npm run check`: builds `dist/`, tests an installed npm tarball, and builds Storybook. This is what CI runs.
 - `pre-commit run --all-files`: whitespace, merge markers, private keys, secrets, local-only files.
 - Look at the change. A passing build says nothing about how it renders: run `npm run storybook`
   (port 6006) or serve `storybook-static/` and screenshot the stories you touched, in both the Light
@@ -19,7 +20,7 @@ Run these and fix failures before reporting a task done. Report which ones you r
 
 ## Layout
 
-- `src/tokens.css`: colours, font stack, sizes.
+- `src/tokens.css`: colours, font stack, sizes, and the root `color-scheme` (also in the class-only bundle).
 - `src/tokens.css` also exports the three bevel recipes as `--bevel-*` values; every file uses them
   instead of repeating the border and shadow lists, and non-package markup (Keycloak's PatternFly
   adapter) uses them directly. Changing one changes every consumer.
@@ -34,10 +35,10 @@ Run these and fix failures before reporting a task done. Report which ones you r
   ARIA attributes (`aria-expanded`, `aria-checked`, `aria-selected`, `aria-disabled`). Look only. The check
   marks and arrows are masks filled with `currentColor` and need `forced-color-adjust: none` in the
   forced-colors block, or they vanish in High Contrast.
-- `src/dropdown.js`: optional, no dependencies. Draws the open list (`.win98-listbox`, styled in
-  `elements.css`) in browsers without customizable selects (Firefox, Safari); a no-op in Chrome and
-  Edge. Storybook imports it. Changing it means testing in Firefox as well as Chrome.
-- `scripts/build.mjs`: concatenates `src/` into `dist/` (`win98.css` is all three). No dependencies.
+- `src/dropdown.js`: deprecated no-op for existing imports. Selects use their browser's picker.
+- `src/color-picker.js`: optional custom color dialog. It needs `elements.css` for the dialog styling.
+- `scripts/build.mjs`: concatenates `src/` into `dist/`. No dependencies.
+- `scripts/test-package.mjs`: smoke-tests the published exports and CSS in Chromium and Firefox.
 - `stories/`: one Storybook story file per element group; each story is plain HTML.
 - `.storybook/`: config; `assets/` holds the demo font, which is deliberately not in the package.
 - `.github/workflows/pages.yml`: the `check` job (pre-commit, then `npm run check`) runs on pull
@@ -67,9 +68,8 @@ Run these and fix failures before reporting a task done. Report which ones you r
 - The font has one weight. Bold is drawn with `--bold-shadow`, not `font-weight`.
 - Do not add the font, wallpapers or any other asset to the package or to `files` in
   `package.json`. The demo font under `.storybook/assets/` is for the Storybook site only.
-- A dropdown's open list can only be styled with customizable selects (`appearance: base-select`,
-  Chrome and Edge 135+), so those rules sit inside `@supports (appearance: base-select)`. Other
-  browsers get the list from `src/dropdown.js` instead; keep the two looks in step.
+- A dropdown's open list can only be styled with customizable selects (`appearance: base-select`),
+  so those rules sit inside `@supports (appearance: base-select)`. Other browsers open a native list.
 - A file input needs `font: inherit` of its own: the browser gives it a font, and its button
   inherits that one.
 - Framework glue (PatternFly, Homepage) belongs in the consuming repo, not here.
