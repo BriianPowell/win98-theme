@@ -92,26 +92,32 @@
   .win98-titlebar-button[data-win98-glyph]::before {
     content: '';
     flex: none;
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
     background: currentColor;
     clip-path: var(--caption-glyph, inset(50%));
   }
 
-  .win98-titlebar-button[data-win98-glyph='minimize'] {
-    --caption-glyph: path('M0 7h6v2H0z');
+  .win98-titlebar-button[data-win98-glyph='minimize']::before {
+    height: 3px;
+    clip-path: none;
+    translate: 0 5px;
   }
 
   .win98-titlebar-button[data-win98-glyph='maximize'] {
-    --caption-glyph: path(evenodd, 'M0 0h10v9H0z M1 2h8v6H1z');
+    --caption-glyph: path(evenodd, 'M-1 -1H13V13H-1Z M1.333 2.667H10.667V10.667H1.333Z');
   }
 
   .win98-titlebar-button[data-win98-glyph='restore'] {
-    --caption-glyph: path(evenodd, 'M3 0h7v7H7v3H0V3h3z M4 2v1h3v3h2V2z M1 5h5v4H1z');
+    --caption-glyph: path(evenodd, 'M3.6 0H12V8.4H8.4V12H0V3.6H3.6Z M4.8 2.4V3.6H8.4V7.2H10.8V2.4Z M1.2 6H7.2V10.8H1.2Z');
   }
 
   .win98-titlebar-button[data-win98-glyph='close'] {
-    --caption-glyph: path('M0 1h2l3 3 3-3h2L6 5l4 4H8L5 6 2 9H0l4-4z');
+    --caption-glyph: path('M0 1.2H2.4L6 4.8 9.6 1.2H12L7.2 6 12 10.8H9.6L6 7.2 2.4 10.8H0L4.8 6Z');
+  }
+
+  .win98-titlebar-button[data-win98-glyph='help'] {
+    --caption-glyph: path('M4 1H8V2H9V4H8V5H7V7H5V5H6V4H7V2H5V4H3V2H4Z M5 8H7V10H5Z');
   }
 
   .win98-titlebar-button[data-win98-glyph]:active:not(:disabled, [aria-disabled='true'])::before {
