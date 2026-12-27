@@ -48,11 +48,108 @@ test('installed package', async (t) => {
   const classes = await readEntry('win98-classes.css');
   const dropdown = await readEntry('dropdown.js');
 
+  for (const [engine, browserType, css] of [['Chromium', chromium, classes], ['Firefox', firefox, full]]) {
+    await t.test(`${engine}: caption glyphs and resize grip render in normal and forced colors`, async (t) => {
+      const browser = await browserType.launch();
+      t.after(() => browser.close());
+      const page = await browser.newPage();
+      const glyphs = ['minimize', 'maximize', 'restore', 'close'];
+      await page.setContent(`
+        ${glyphs.map((glyph) => `
+          <button type="button" class="win98-button win98-titlebar-button"
+            data-win98-glyph="${glyph}" aria-label="${glyph}"></button>
+        `).join('')}
+        <button type="button" class="win98-button win98-titlebar-button">Custom</button>
+        <span id="default-grip" class="win98-resize-grip" aria-hidden="true"></span>
+        <div style="--win98-resize-grip-size: 16px; --win98-resize-grip-highlight: rgb(1, 2, 3);
+          --win98-resize-grip-shadow: rgb(4, 5, 6)">
+          <span id="custom-grip" class="win98-resize-grip" aria-hidden="true"></span>
+        </div>
+      `);
+      await page.addStyleTag({ content: css });
+      for (const forcedColors of ['none', 'active']) {
+        await page.emulateMedia({ forcedColors });
+        const shapes = [];
+        for (const glyph of glyphs) {
+          const shape = await page.getByRole('button', { name: glyph, exact: true }).evaluate((el) => {
+            const mark = getComputedStyle(el, '::before');
+            return {
+              path: mark.clipPath,
+              paint: mark.backgroundColor,
+              width: mark.width,
+              buttonSize: [el.offsetWidth, el.offsetHeight],
+            };
+          });
+          assert.match(shape.path, /^path\(/);
+          assert.match(shape.paint, /^rgb\(/);
+          assert.equal(shape.width, '10px');
+          assert.deepEqual(shape.buttonSize, [25, 23]);
+          shapes.push(shape.path);
+        }
+        assert.equal(new Set(shapes).size, glyphs.length);
+        const readGrip = (id) => page.locator(id).evaluate((el) => {
+          const css = getComputedStyle(el);
+          return [css.backgroundImage, css.pointerEvents, el.offsetWidth, el.offsetHeight];
+        });
+        const grip = await readGrip('#default-grip');
+        assert.match(grip[0], /^repeating-linear-gradient\(/);
+        assert.deepEqual(grip.slice(1), ['none', 13, 13]);
+        const custom = await readGrip('#custom-grip');
+        assert.deepEqual(custom.slice(1), ['none', 16, 16]);
+        if (forcedColors === 'active') {
+          assert.equal(custom[0], grip[0], 'system colors override the custom palette');
+        } else {
+          assert.match(custom[0], /rgb\(1, 2, 3\)/);
+          assert.match(custom[0], /rgb\(4, 5, 6\)/);
+        }
+      }
+      assert.equal(await page.getByRole('button', { name: 'Custom' }).evaluate(
+        (el) => getComputedStyle(el, '::before').content,
+      ), 'none');
+    });
+  }
+
   await t.test('Chromium: CSS bundle contracts and scrollbar cascade', async (t) => {
     const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
     t.after(() => browser.close());
     const page = await browser.newPage({ colorScheme: 'light' });
 
+    for (const [bundle, css] of [['full', full], ['class-only', classes]]) {
+      await t.test(`${bundle}: Start menu banner stretches and keeps its label at the bottom`, async () => {
+        await page.emulateMedia({ forcedColors: 'none' });
+        await page.setContent(`
+          <div class="win98-menu" style="display: flex">
+            <div class="win98-start-menu-banner" aria-hidden="true"><span>Windows 98</span></div>
+            <div style="height: 160px">Menu items</div>
+          </div>
+        `);
+        await page.addStyleTag({ content: css });
+        const banner = page.locator('.win98-start-menu-banner');
+        const styles = () => banner.evaluate((el) => {
+          const label = el.firstElementChild;
+          const css = getComputedStyle(el);
+          const labelCss = getComputedStyle(label);
+          return {
+            size: [el.offsetWidth, el.offsetHeight],
+            gradient: css.backgroundImage,
+            writingMode: labelCss.writingMode,
+            rotation: labelCss.transform,
+            bottomGap: el.getBoundingClientRect().bottom - label.getBoundingClientRect().bottom,
+          };
+        });
+        const normal = await styles();
+        assert.deepEqual(normal.size, [22, 160]);
+        assert.match(normal.gradient, /^linear-gradient\(/);
+        assert.equal(normal.writingMode, 'vertical-rl');
+        assert.equal(normal.rotation, 'matrix(-1, 0, 0, -1, 0, 0)');
+        assert.equal(normal.bottomGap, 4);
+        await page.emulateMedia({ forcedColors: 'active' });
+        const forced = await styles();
+        assert.equal(forced.gradient, 'none');
+        assert.deepEqual(forced.size, normal.size);
+      });
+    }
+    await page.emulateMedia({ forcedColors: 'none' });
     await page.setContent('<button type="button">Plain button</button>');
     const button = page.locator('button');
     const bareStyle = () => button.evaluate((element) => {

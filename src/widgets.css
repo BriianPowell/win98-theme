@@ -15,6 +15,7 @@
  *               aria-disabled, aria-haspopup="menu" (draws the submenu arrow),
  *               data-active for the item your script has focused; .win98-menu-shortcut for the
  *               right-aligned key hint
+ *   Start menu  .win98-start-menu-banner > span, beside the menu items
  *   Tree view   .win98-tree (role="tree") with li[role="treeitem"] > .win98-tree-label and nested
  *               ul[role="group"]; aria-expanded draws the +/- box, aria-selected the highlight
  *   List view   .win98-listview around a <table>: raised column headers, aria-selected rows
@@ -80,6 +81,26 @@
   }
 
   /* ---- Menu ------------------------------------------------------------------------------ */
+
+  .win98-start-menu-banner {
+    display: flex;
+    flex: none;
+    align-self: stretch;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: 1.375rem;
+    padding-block: 4px;
+    background: linear-gradient(180deg, var(--chrome-title-start) 78%, var(--chrome-start-banner-end));
+    color: var(--chrome-title-text);
+    font: 1rem / 1 var(--font-win95);
+  }
+
+  .win98-start-menu-banner > span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
 
   .win98-menu {
     box-sizing: border-box;
@@ -349,6 +370,12 @@
   /* ---- Windows High Contrast / forced colors ----------------------------------------------- */
 
   @media (forced-colors: active) {
+    .win98-start-menu-banner {
+      background: Canvas;
+      color: CanvasText;
+      border-inline-end: 1px solid CanvasText;
+    }
+
     .win98-menu,
     .win98-tooltip {
       border-color: CanvasText;

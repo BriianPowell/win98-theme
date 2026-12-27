@@ -21,6 +21,7 @@
     --chrome-title-end: #1084d0;
     --chrome-title-text: #ffffff;
     --chrome-title-inactive: #b5b5b5;
+    --chrome-start-banner-end: #0000ff;
     --chrome-face-pressed: #b8b8b8;
 
     /* The bevels as values, for CSS that cannot use the .win98-* classes (a framework's own markup):
