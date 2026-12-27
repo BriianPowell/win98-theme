@@ -1,18 +1,22 @@
 // The opt-in window chrome from window.css (needs classes.css too): title bar, toolbar, tabs,
-// status bar and taskbar. The glyphs and icons are for the demo; an app supplies its own.
+// status bar and taskbar. Apps supply their own toolbar and taskbar icons.
 export default { title: 'Classes/Window chrome' };
 
-const caption = `
+const caption = (maximized) => `
   <div class="win98-titlebar-controls">
-    <button type="button" class="win98-button win98-titlebar-button" aria-label="Minimize">_</button>
-    <button type="button" class="win98-button win98-titlebar-button" aria-label="Maximize">&#9633;</button>
-    <button type="button" class="win98-button win98-titlebar-button" aria-label="Close">&times;</button>
+    <button type="button" class="win98-button win98-titlebar-button"
+      data-win98-glyph="minimize" aria-label="Minimize"></button>
+    <button type="button" class="win98-button win98-titlebar-button"
+      data-win98-glyph="${maximized ? 'restore' : 'maximize'}"
+      aria-label="${maximized ? 'Restore' : 'Maximize'}"></button>
+    <button type="button" class="win98-button win98-titlebar-button"
+      data-win98-glyph="close" aria-label="Close"></button>
   </div>`;
 
-const windowMarkup = (inactive = false) => `
+const windowMarkup = ({ inactive = false, maximized = false, gripStyle = '' } = {}) => `
   <div class="win98-window" style="width: 34rem; height: 20rem">
     <div class="win98-titlebar${inactive ? ' win98-titlebar-inactive' : ''}">
-      <span class="win98-titlebar-title">About - Document</span>${caption}
+      <span class="win98-titlebar-title">About - Document</span>${caption(maximized)}
     </div>
     <div class="win98-toolbar">
       <div class="win98-toolbar-group" role="group" aria-label="Navigation">
@@ -36,19 +40,35 @@ const windowMarkup = (inactive = false) => `
     </div>
     <div class="win98-statusbar">
       <div class="win98-statusbar-pane" style="flex: 1">Done</div>
-      <div class="win98-statusbar-pane" style="flex: 0 0 9rem">Internet</div>
+      <div class="win98-statusbar-pane" style="flex: 0 0 9rem; ${maximized ? '' : 'padding-right: 22px'}">Internet</div>
+      ${maximized ? '' : `<span class="win98-resize-grip" aria-hidden="true" style="position: absolute; right: 3px; bottom: 3px; ${gripStyle}"></span>`}
     </div>
   </div>`;
 
 export const Window = {
   render: () => `${windowMarkup()}
     <p class="demo-description"><code>.win98-window</code> is the raised frame; position and size it yourself. Dragging,
-      resizing and the glyphs inside the buttons are the app's.</p>`,
+      resizing and caption button actions are the app's.</p>`,
+};
+
+export const MaximizedWindow = {
+  name: 'Maximized window chrome',
+  render: () => `${windowMarkup({ maximized: true })}
+    <p class="demo-description">A maximized window shows Restore instead of Maximize and omits the resize grip.</p>`,
+};
+
+export const ResizeGrip = {
+  render: () => `${windowMarkup({
+    gripStyle: '--win98-resize-grip-size: 16px; --win98-resize-grip-shadow: var(--chrome-dark)',
+  })}
+    <p class="demo-description">A 16px grip with a darker shadow, overlaid on the final status pane
+      like the Powell Place browser frame.
+      The default grip is 13px and uses the theme's standard shadow.</p>`,
 };
 
 export const InactiveWindow = {
   name: 'Inactive window',
-  render: () => `${windowMarkup(true)}
+  render: () => `${windowMarkup({ inactive: true })}
     <p class="demo-description"><code>.win98-titlebar-inactive</code> is the title bar of a window without focus.</p>`,
 };
 

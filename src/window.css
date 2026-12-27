@@ -5,8 +5,8 @@
  *
  * Like classes.css, nothing changes until an element has one of these classes. They draw the look
  * only: colours, borders, bevels and the type. Position and size the window, and add behaviour
- * (dragging, resizing, focus), in the app. Pictures (window icons, the caption button glyphs, the
- * resize grip) are the app's too; the package ships no images.
+ * (dragging, resizing, focus), in the app. Caption glyphs and the resize grip are optional CSS
+ * shapes; supply your own window and toolbar icons.
  *
  * Like the rest of the package this is in @layer win98, so the app's own unlayered CSS wins.
  *
@@ -75,17 +75,64 @@
     padding-right: 1px;
   }
 
-  /* A caption button (minimize, maximize, close). Use it with .win98-button, and put the glyph
-     inside. */
+  /* Use with .win98-button. Supply a glyph or choose a data-win98-glyph below. */
   .win98-titlebar-button {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 25px;
     height: 23px;
+    min-width: 0;
+    min-height: 0;
     padding: 0;
     color: var(--chrome-dark);
     text-shadow: none;
+  }
+
+  .win98-titlebar-button[data-win98-glyph]::before {
+    content: '';
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: currentColor;
+    clip-path: var(--caption-glyph, inset(50%));
+  }
+
+  .win98-titlebar-button[data-win98-glyph='minimize'] {
+    --caption-glyph: path('M0 7h6v2H0z');
+  }
+
+  .win98-titlebar-button[data-win98-glyph='maximize'] {
+    --caption-glyph: path(evenodd, 'M0 0h10v9H0z M1 2h8v6H1z');
+  }
+
+  .win98-titlebar-button[data-win98-glyph='restore'] {
+    --caption-glyph: path(evenodd, 'M3 0h7v7H7v3H0V3h3z M4 2v1h3v3h2V2z M1 5h5v4H1z');
+  }
+
+  .win98-titlebar-button[data-win98-glyph='close'] {
+    --caption-glyph: path('M0 1h2l3 3 3-3h2L6 5l4 4H8L5 6 2 9H0l4-4z');
+  }
+
+  .win98-titlebar-button[data-win98-glyph]:active:not(:disabled, [aria-disabled='true'])::before {
+    transform: translate(1px, 1px);
+  }
+
+  /* Decorative only: the app supplies the hit area, positioning and resize behavior. */
+  .win98-resize-grip {
+    display: inline-block;
+    flex: none;
+    width: var(--win98-resize-grip-size, 13px);
+    height: var(--win98-resize-grip-size, 13px);
+    pointer-events: none;
+    /* Scale the three ridges with the square instead of adding more at larger sizes. */
+    background: repeating-linear-gradient(
+      to top left,
+      transparent 0 5.5%,
+      var(--_grip-highlight, var(--win98-resize-grip-highlight, var(--chrome-highlight))) 5.5% 11%,
+      var(--_grip-shadow, var(--win98-resize-grip-shadow, var(--chrome-shadow))) 11% 16.5%
+    );
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
   }
 
   /* ---- Toolbar and address bar ----------------------------------------------------------- */
@@ -499,6 +546,21 @@
     .win98-titlebar-inactive {
       background: InactiveCaption !important;
       color: InactiveCaptionText;
+    }
+
+    .win98-titlebar-button[data-win98-glyph]::before {
+      forced-color-adjust: none;
+      color: ButtonText;
+    }
+
+    .win98-titlebar-button[data-win98-glyph]:is(:disabled, [aria-disabled='true'])::before {
+      color: GrayText;
+    }
+
+    .win98-resize-grip {
+      forced-color-adjust: none;
+      --_grip-highlight: ButtonFace;
+      --_grip-shadow: ButtonText;
     }
 
     .win98-tab-active,

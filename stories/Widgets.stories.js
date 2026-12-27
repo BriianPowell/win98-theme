@@ -38,6 +38,22 @@ export const Menu = {
       text colour, so they turn white on the navy row.</p>`,
 };
 
+export const StartMenuBanner = {
+  render: () => `
+    <div class="win98-menu" style="display: flex; width: min(100%, 14rem)">
+      <div class="win98-start-menu-banner" aria-hidden="true">
+        <span><strong>Windows</strong> 98</span>
+      </div>
+      <ul aria-label="Start menu example" style="list-style: none; flex: 1; margin: 0; padding: 0">
+        ${['Programs', 'Favorites', 'Documents', 'Settings', 'Find', 'Help', 'Run…', 'Shut Down…']
+          .map((label) => `<li class="win98-menu-item" style="min-height: 2rem"
+            ${label === 'Help' ? 'data-active' : ''}>${label}</li>`).join('')}
+      </ul>
+    </div>
+    <p class="demo-description">The decorative banner stretches along the menu, with the label
+      reading up from the bottom. Apps provide the label, items, and menu behavior.</p>`,
+};
+
 export const TreeView = {
   render: () => `
     <ul class="win98-tree" role="tree" aria-label="Folders" style="width: 16rem; height: 11rem">

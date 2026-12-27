@@ -35,7 +35,7 @@ Or copy `dist/win98.css` into your project. It is one file of about 55 KB, with 
 | `elements.css` | the element styles (needs the tokens) |
 | `scrollbar.css` | an opt-in `.win95Scrollbar` class for scrollable areas |
 | `classes.css` | opt-in classes (`.win98-button`, `.win98-raised`, `.win98-inset`, `.win98-inset-chrome`, `.win98-sr-only`): the bevels by class, for an app that does not load `elements.css` |
-| `window.css` | opt-in window chrome (`.win98-window`, `.win98-titlebar`, `.win98-toolbar`, `.win98-tabs`, `.win98-statusbar`, `.win98-desktop`, `.win98-taskbar`, ...): the frame, title bar, toolbar, tabs, status bar and taskbar as classes. Load it after `classes.css`; it ships no icons or behaviour |
+| `window.css` | opt-in window chrome (`.win98-window`, `.win98-titlebar`, `.win98-toolbar`, `.win98-tabs`, `.win98-statusbar`, `.win98-desktop`, `.win98-taskbar`, ...): includes CSS-drawn caption glyphs and a resize grip. Load it after `classes.css`; it ships no image files or behaviour |
 | `widgets.css` | opt-in menus (`.win98-menubar`, `.win98-menu`), tree view (`.win98-tree`), list view (`.win98-listview`), tooltip and message box layout. States are drawn from ARIA attributes (`aria-expanded`, `aria-checked`, `aria-selected`, `aria-disabled`). Load it after `classes.css`; opening, positioning and keyboard handling are the app's |
 | `win98-classes.css` | `tokens.css` plus every opt-in file (`scrollbar`, `classes`, `window`, `widgets`) in one file, with nothing that restyles bare elements. For an app with its own markup that wants the classes and tokens without `elements.css` (about 34 KB) |
 
@@ -118,6 +118,45 @@ Headings, paragraphs, links, lists, blockquote, `hr`, `code`, `kbd`, `pre`, `mar
 `textarea`, `select` (dropdown and list box), checkbox, radio, range, colour and file inputs, with
 read-only, disabled and invalid states; `fieldset`, `table`, `details`, `progress`, `meter`,
 `dialog` (with a `<header>` title bar) and `iframe`.
+
+## Start menu banner
+
+Put `.win98-start-menu-banner` beside the menu items in a flex row, with the label in a
+direct child `<span>`. The banner stretches to the menu height and reads upward from the
+bottom, like the [original Windows 98 Start menu](https://www.digibarn.com/collections/screenshots/Win%20v98%20-%204-1/bwin98start.gif).
+Use `aria-hidden="true"` when the banner is decorative, and keep it outside the element with
+`role="menu"`. The app supplies the text, menu items, placement, and keyboard behavior.
+
+```html
+<div class="win98-start-menu-banner" aria-hidden="true">
+  <span>Windows 98</span>
+</div>
+```
+
+## Caption buttons and resize grip
+
+Set `data-win98-glyph` to `minimize`, `maximize`, `restore`, or `close` on an empty
+`.win98-button.win98-titlebar-button`. Always give an icon-only button an accessible name,
+and update the glyph and name together when switching between Maximize and Restore.
+Existing buttons without the attribute can still supply their own content.
+
+```html
+<button type="button" class="win98-button win98-titlebar-button"
+  data-win98-glyph="close" aria-label="Close"></button>
+<span class="win98-resize-grip" aria-hidden="true"></span>
+```
+
+The grip is decorative and does not receive pointer events. Place it in the bottom-right of
+a resizable window or inside an app-provided resize handle. The app supplies positioning,
+the interactive hit area, and the behavior of the handle and caption buttons.
+To let the grip overlap the bevel of the last status pane, position it (or its handle)
+absolutely after the panes inside `.win98-statusbar`. Give the last pane enough end padding
+to keep its text clear of the grip. The status bar is already positioned relative.
+
+Set `--win98-resize-grip-size` (default `13px`), `--win98-resize-grip-highlight` (default
+`--chrome-highlight`), and `--win98-resize-grip-shadow` (default `--chrome-shadow`) on the grip
+or an ancestor. The three ridges scale with the grip, and forced-colors mode uses system colors.
+For a 16px grip with more contrast, set the size to `16px` and the shadow to `var(--chrome-dark)`.
 
 ## Property sheets
 
