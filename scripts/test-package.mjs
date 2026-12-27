@@ -72,6 +72,7 @@ test('installed package', async (t) => {
       <div class="win95Scrollbar" style="width: 100px; height: 40px; overflow-y: scroll; --scrollbar-size: 37px">
         <div style="height: 120px"></div>
       </div>
+      <div id="custom-track" style="background: var(--scrollbar-track-background)"></div>
     `);
     await page.addStyleTag({ content: classes });
     const scrollbar = await page.locator('.win95Scrollbar').evaluate((element) => ({
@@ -79,6 +80,18 @@ test('installed package', async (t) => {
       gutter: getComputedStyle(element).scrollbarGutter,
     }));
     assert.deepEqual(scrollbar, { width: 37, gutter: 'auto' });
+
+    const track = await page.locator('#custom-track').evaluate((element) => {
+      const read = ({ backgroundImage, backgroundPosition, backgroundSize, backgroundColor }) =>
+        [backgroundImage, backgroundPosition, backgroundSize, backgroundColor];
+      return {
+        custom: read(getComputedStyle(element)),
+        native: read(getComputedStyle(document.querySelector('.win95Scrollbar'), '::-webkit-scrollbar-track')),
+      };
+    });
+    assert.match(track.custom[0], /^linear-gradient\(.*\), linear-gradient\(/);
+    assert.deepEqual(track.custom.slice(1, 3), ['0px 0px, 1px 1px', '2px 2px, 2px 2px']);
+    assert.deepEqual(track.custom, track.native);
 
     for (const [bundle, css] of [['full', full], ['class-only', classes]]) {
       await t.test(`${bundle}: default ring and keyboard focus coexist`, async () => {

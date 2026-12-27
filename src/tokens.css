@@ -83,6 +83,12 @@
     --bold-shadow: 1px 0 0 currentColor;
 
     --scrollbar-size: 17px;
+    /* A complete background for native scrollbars and app-drawn tracks. */
+    --scrollbar-track-background:
+      linear-gradient(45deg, var(--chrome-highlight) 25%, transparent 25% 75%, var(--chrome-highlight) 75%)
+        0 0 / 2px 2px,
+      linear-gradient(45deg, var(--chrome-highlight) 25%, transparent 25% 75%, var(--chrome-highlight) 75%)
+        1px 1px / 2px 2px var(--chrome-face);
 
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
