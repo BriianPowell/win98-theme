@@ -135,10 +135,12 @@ Use `aria-hidden="true"` when the banner is decorative, and keep it outside the 
 
 ## Caption buttons and resize grip
 
-Set `data-win98-glyph` to `minimize`, `maximize`, `restore`, or `close` on an empty
+Set `data-win98-glyph` to `minimize`, `maximize`, `restore`, `close`, or `help` on an empty
 `.win98-button.win98-titlebar-button`. Always give an icon-only button an accessible name,
 and update the glyph and name together when switching between Maximize and Restore.
+The glyphs are drawn in a 12px-wide area with no change to the button size.
 Existing buttons without the attribute can still supply their own content.
+The `help` glyph draws the caption-bar question mark; wire up the Help action in your app.
 
 ```html
 <button type="button" class="win98-button win98-titlebar-button"

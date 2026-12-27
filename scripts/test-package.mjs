@@ -53,7 +53,7 @@ test('installed package', async (t) => {
       const browser = await browserType.launch();
       t.after(() => browser.close());
       const page = await browser.newPage();
-      const glyphs = ['minimize', 'maximize', 'restore', 'close'];
+      const glyphs = ['minimize', 'maximize', 'restore', 'close', 'help'];
       await page.setContent(`
         ${glyphs.map((glyph) => `
           <button type="button" class="win98-button win98-titlebar-button"
@@ -76,13 +76,20 @@ test('installed package', async (t) => {
             return {
               path: mark.clipPath,
               paint: mark.backgroundColor,
-              width: mark.width,
+              size: [mark.width, mark.height],
+              translate: mark.translate,
               buttonSize: [el.offsetWidth, el.offsetHeight],
             };
           });
-          assert.match(shape.path, /^path\(/);
+          if (glyph === 'minimize') {
+            assert.equal(shape.path, 'none');
+            assert.deepEqual(shape.size, ['12px', '3px']);
+            assert.equal(shape.translate, '0px 5px');
+          } else {
+            assert.match(shape.path, /^path\(/);
+            assert.deepEqual(shape.size, ['12px', '12px']);
+          }
           assert.match(shape.paint, /^rgb\(/);
-          assert.equal(shape.width, '10px');
           assert.deepEqual(shape.buttonSize, [25, 23]);
           shapes.push(shape.path);
         }

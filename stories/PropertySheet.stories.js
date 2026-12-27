@@ -7,7 +7,7 @@ export const DisplayProperties = {
     docs: {
       description: {
         story:
-          'A two-tab study of the Windows 98 Display Properties dialog. Use the arrow keys, Home, and End to switch tabs. Apply and OK save the demo values; Cancel restores them. The package supplies the styles, and this story supplies the behavior.',
+          'A two-tab study of the Windows 98 Display Properties dialog. Use the arrow keys, Home, and End to switch tabs. Apply and OK save the demo values; Cancel restores them. The title-bar Help button opens demo guidance. The package supplies the styles, and this story supplies the behavior.',
       },
     },
   },
@@ -27,6 +27,14 @@ export const DisplayProperties = {
     sheet.innerHTML = `
       <div class="win98-titlebar">
         <span class="win98-titlebar-title" id="${id}-title">Display Properties</span>
+        <div class="win98-titlebar-controls">
+          <button type="button" class="win98-button win98-titlebar-button" data-win98-glyph="help"
+            aria-label="Help" popovertarget="${id}-help"></button>
+        </div>
+      </div>
+      <div id="${id}-help" class="win98-tooltip" popover>
+        Use Screen Saver to choose a saver and its wait time. Use Settings to change the color
+        depth and screen area. Select Apply to save your changes.
       </div>
       <form class="win98-property-body">
         <div class="win98-tabs" role="tablist" aria-label="Display properties">
