@@ -49,24 +49,7 @@
   }
 
   .win95Scrollbar::-webkit-scrollbar-track {
-    background:
-      linear-gradient(
-        45deg,
-        var(--chrome-highlight) 25%,
-        transparent 25% 75%,
-        var(--chrome-highlight) 75%
-      ),
-      linear-gradient(
-        45deg,
-        var(--chrome-highlight) 25%,
-        transparent 25% 75%,
-        var(--chrome-highlight) 75%
-      ),
-      var(--chrome-face);
-    background-position:
-      0 0,
-      1px 1px;
-    background-size: 2px 2px;
+    background: var(--scrollbar-track-background);
   }
 
   .win95Scrollbar::-webkit-scrollbar-track:vertical {

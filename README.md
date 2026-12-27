@@ -93,6 +93,10 @@ in both `tokens.css` and `win98-classes.css`:
 }
 ```
 
+For an app-drawn scrollbar, use `background: var(--scrollbar-track-background)` on its track.
+The token includes the face color, both checkerboard layers, and their size and position.
+It is available in `tokens.css` and both bundles; the app still handles scrolling and sizing.
+
 If your app draws a wallpaper on the desktop, dim it at night with `--desktop-wallpaper-filter` and
 `--desktop-wallpaper-overlay`. Both are neutral by day. Put the filter on the picture and the overlay
 on a layer above it, so the filter does not dim the overlay twice:
