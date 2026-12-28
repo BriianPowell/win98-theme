@@ -74,24 +74,29 @@ test('installed package', async (t) => {
           const shape = await page.getByRole('button', { name: glyph, exact: true }).evaluate((el) => {
             const mark = getComputedStyle(el, '::before');
             return {
-              path: mark.clipPath,
-              paint: mark.backgroundColor,
+              mask: mark.maskImage,
+              paint: el.dataset.win98Glyph === 'maximize' ? mark.borderTopColor : mark.backgroundColor,
+              borders: [mark.borderTopWidth, mark.borderRightWidth, mark.borderBottomWidth, mark.borderLeftWidth],
               size: [mark.width, mark.height],
               translate: mark.translate,
               buttonSize: [el.offsetWidth, el.offsetHeight],
             };
           });
           if (glyph === 'minimize') {
-            assert.equal(shape.path, 'none');
+            assert.equal(shape.mask, 'none');
             assert.deepEqual(shape.size, ['12px', '3px']);
             assert.equal(shape.translate, '0px 5px');
+          } else if (glyph === 'maximize') {
+            assert.equal(shape.mask, 'none');
+            assert.deepEqual(shape.size, ['12px', '12px']);
+            assert.deepEqual(shape.borders, ['2px', '1px', '1px', '1px']);
           } else {
-            assert.match(shape.path, /^path\(/);
+            assert.match(shape.mask, /^url\("data:image\/svg\+xml,/);
             assert.deepEqual(shape.size, ['12px', '12px']);
           }
           assert.match(shape.paint, /^rgb\(/);
           assert.deepEqual(shape.buttonSize, [25, 23]);
-          shapes.push(shape.path);
+          shapes.push(JSON.stringify([shape.mask, shape.size]));
         }
         assert.equal(new Set(shapes).size, glyphs.length);
         const readGrip = (id) => page.locator(id).evaluate((el) => {

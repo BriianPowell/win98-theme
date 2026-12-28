@@ -95,29 +95,35 @@
     width: 12px;
     height: 12px;
     background: currentColor;
-    clip-path: var(--caption-glyph, inset(50%));
+    mask: var(--caption-glyph, linear-gradient(transparent, transparent)) center / contain no-repeat;
   }
 
   .win98-titlebar-button[data-win98-glyph='minimize']::before {
     height: 3px;
-    clip-path: none;
+    mask: none;
     translate: 0 5px;
   }
 
-  .win98-titlebar-button[data-win98-glyph='maximize'] {
-    --caption-glyph: path(evenodd, 'M-1 -1H13V13H-1Z M1.333 2.667H10.667V10.667H1.333Z');
+  .win98-titlebar-button[data-win98-glyph='maximize']::before {
+    /* A 2px title edge and 1px sides and bottom, like the Win98 glyph. */
+    box-sizing: border-box;
+    background: none;
+    border: solid currentColor;
+    border-width: 2px 1px 1px;
+    mask: none;
   }
 
+  /* Whole-pixel outlines in the same 12px canvas. The masks use the button's ink color. */
   .win98-titlebar-button[data-win98-glyph='restore'] {
-    --caption-glyph: path(evenodd, 'M3.6 0H12V8.4H8.4V12H0V3.6H3.6Z M4.8 2.4V3.6H8.4V7.2H10.8V2.4Z M1.2 6H7.2V10.8H1.2Z');
+    --caption-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'><path fill-rule='evenodd' d='M4 0H12V8H8V12H0V4H4Z M5 2H11V7H8V4H5Z M1 6H7V11H1Z'/></svg>");
   }
 
   .win98-titlebar-button[data-win98-glyph='close'] {
-    --caption-glyph: path('M0 1.2H2.4L6 4.8 9.6 1.2H12L7.2 6 12 10.8H9.6L6 7.2 2.4 10.8H0L4.8 6Z');
+    --caption-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'><path d='M0 1h2v1H0zM10 1h2v1h-2z M1 2h2v1H1zM9 2h2v1H9z M2 3h2v1H2zM8 3h2v1H8z M3 4h2v1H3zM7 4h2v1H7z M4 5h4v1H4z M5 6h2v1H5z M4 7h4v1H4z M3 8h2v1H3zM7 8h2v1H7z M2 9h2v1H2zM8 9h2v1H8z M1 10h2v1H1zM9 10h2v1H9z M0 11h2v1H0zM10 11h2v1h-2z'/></svg>");
   }
 
   .win98-titlebar-button[data-win98-glyph='help'] {
-    --caption-glyph: path('M4 1H8V2H9V4H8V5H7V7H5V5H6V4H7V2H5V4H3V2H4Z M5 8H7V10H5Z');
+    --caption-glyph: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'><path d='M4 1H8V2H9V4H8V5H7V7H5V5H6V4H7V2H5V4H3V2H4Z M5 8H7V10H5Z'/></svg>");
   }
 
   .win98-titlebar-button[data-win98-glyph]:active:not(:disabled, [aria-disabled='true'])::before {

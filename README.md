@@ -141,6 +141,8 @@ and update the glyph and name together when switching between Maximize and Resto
 The glyphs are drawn in a 12px-wide area with no change to the button size.
 Existing buttons without the attribute can still supply their own content.
 The `help` glyph draws the caption-bar question mark; wire up the Help action in your app.
+Restore, Close, and Help use inline SVG masks and require `data:` images if your Content Security
+Policy restricts `img-src`. No image files are loaded.
 
 ```html
 <button type="button" class="win98-button win98-titlebar-button"
